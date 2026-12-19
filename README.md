@@ -15,13 +15,13 @@ A restaurant website built with React: browse the highlights and testimonials, t
 
 - **Home page** — hero, daily specials, customer testimonials, and an about section.
 - **Booking page** — a reservation form with field validation.
-- **Responsive design** — optimized for both mobile and desktop views.
-- **Dynamic navigation** — smooth scrolling and modal pop-ups for contact information.
+- **Responsive** — the nav collapses into a menu on small screens, and the layout adapts from phone to desktop.
+- **Navigation** — jump to the About section or open a contact dialog from the top bar.
 - **Follows the prototype** — the Figma file (`wireframe-little-lemon-react.fig`) is included in the repository.
 
 ## Build & run
 
-Requires Node.js and npm.
+Requires Node.js 20.19+ or 22.12+ and npm.
 
 ```bash
 git clone https://github.com/A-bv/Capstone-react.git
@@ -34,7 +34,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 ## Tests
 
-Automated unit tests (React Testing Library + Vitest) cover the booking form and routing. CI also checks formatting and linting on every push.
+Automated tests (React Testing Library + Vitest) cover the booking flow, the nav, the contact dialog, the error boundary and the times reducer. CI also checks formatting, linting and types on every push.
 
 ```bash
 npm test

@@ -10,11 +10,12 @@ README so it stays lean.
 | `npm start` / `npm run dev` | Start the Vite dev server |
 | `npm test` | Run the Vitest + Testing Library suite |
 | `npm run lint` | Lint (React, Hooks, jsx-a11y rules) |
+| `npm run typecheck` | Type-check with TypeScript (`tsc --noEmit`) |
 | `npm run format` | Format with Prettier |
 | `npm run build` | Production build to `dist/` |
 | `npm run deploy` | Build and publish to GitHub Pages |
 
-Every push and pull request runs **format → lint → test → build** in CI.
+Every push and pull request runs **format → lint → typecheck → test → build** in CI.
 
 ## Project structure
 
@@ -22,7 +23,7 @@ Every push and pull request runs **format → lint → test → build** in CI.
 src/
   components/   UI, the booking form, and the times reducer
   styles/       per-component CSS
-  api.js        mock reservations API (Meta spec)
+  api.ts        mock reservations API (Meta spec)
 ```
 
 ## Accessibility
@@ -33,9 +34,10 @@ labelled star ratings.
 
 ## Testing
 
-12 tests (Vitest + React Testing Library) cover the booking flow — valid
-submits pass the data through, invalid and past-date submits are blocked, and
-changing the date requests that day's times.
+20 tests (Vitest + React Testing Library) cover the booking flow, the nav, the
+contact dialog, the error boundary, and the times reducer — valid submits pass
+the data through, invalid and past-date submits are blocked, and changing the
+date requests that day's times.
 
 ## Roadmap
 
