@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1104" width="1040" height="1104" role="img" aria-labelledby="title desc">
+  <title id="title">Little Lemon (Web) architecture</title>
+  <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .band { fill: #f3f5f8; }
+    .card { fill: #ffffff; stroke: #dfe3e8; stroke-width: 1; }
+    .layer { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0969da; letter-spacing: 0.1em; }
+    .sub { font: italic 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7781; }
+    .nm { font: 600 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .ds { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #424a53; }
+    .k { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; }
+    .kb { fill: #0969da; } .kp { fill: #8250df; } .kg { fill: #1a7f37; } .ko { fill: #bc4c00; } .kn { fill: #6e7781; }
+    .tn { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #59636e; }
+    .lg { font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
+    .link { stroke-width: 1.7; fill: none; stroke-linecap: round; }
+    .start { stroke: #ffffff; stroke-width: 1.4; }
+    .go { fill: #1f2328; }
+    .go-t { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; letter-spacing: 0.06em; }
+    .pill { fill-opacity: 0.11; }
+    .p-kb { fill: #0969da; } .p-kp { fill: #8250df; } .p-kg { fill: #1a7f37; } .p-ko { fill: #bc4c00; } .p-kn { fill: #8c959f; }
+
+    .dash { stroke-dasharray: 7 3; }
+    .hl { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .story { font: 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
+    .lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .lbl-bg { fill: #ffffff; }
+    .store-top { fill: #f6f8fa; stroke: #dfe3e8; stroke-width: 1; }
+
+    .bg { fill: #0d1117; }
+    .band { fill: #151b23; }
+    .card { fill: #0d1117; stroke: #3d444d; }
+    .layer { fill: #4493f8; }
+    .sub { fill: #8c959f; }
+    .nm { fill: #f0f6fc; }
+    .ds { fill: #c9d1d9; }
+    .kb { fill: #4493f8; } .kp { fill: #a371f7; } .kg { fill: #3fb950; } .ko { fill: #f0883e; } .kn { fill: #8c959f; }
+    .tn, .lg { fill: #9198a1; }
+    .go { fill: #f0f6fc; }
+    .go-t { fill: #0d1117; }
+    .start { stroke: #0d1117; }
+    .pill { fill-opacity: 0.2; }
+    .p-kb { fill: #4493f8; } .p-kp { fill: #a371f7; } .p-kg { fill: #3fb950; } .p-ko { fill: #f0883e; } .p-kn { fill: #8c959f; }
+
+    .hl { fill: #f0f6fc; } .story { fill: #9198a1; } .lbl-bg { fill: #0d1117; }
+    .store-top { fill: #151b23; stroke: #3d444d; }
+    .link.c1 { stroke: #ff7b72; } .h-c1 { fill: #ff7b72; } .t-c1 { fill: #ff7b72; } .link.c2 { stroke: #b8c34a; } .h-c2 { fill: #b8c34a; } .t-c2 { fill: #b8c34a; } .link.c3 { stroke: #f778ba; } .h-c3 { fill: #f778ba; } .t-c3 { fill: #f778ba; } .link.c4 { stroke: #d29a6a; } .h-c4 { fill: #d29a6a; } .t-c4 { fill: #d29a6a; }
+  </style>
+  <defs><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
+  <rect class="bg" x="0" y="0" width="1040" height="1104"/>
+  <text class="hl" x="16" y="38">Little Lemon (Web) · layered architecture</text>
+  <text class="story" x="16" y="62">The Router opens each page, which is made of Components. They take their look from Styling, show Assets and book through the Mock API.</text>
+  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
+  <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
+  <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
+  <rect class="pill p-kb" x="618.0" y="114.5" width="57.6" height="16" rx="8"/><text class="k kb" x="625.0" y="126" textLength="43.6">FOLDER</text><text class="lg" x="683.6" y="126">a folder of the app's files</text>
+  <rect class="pill p-ko" x="16.0" y="138.5" width="71.8" height="16" rx="8"/><text class="k ko" x="23.0" y="150" textLength="57.8">LANGUAGE</text><text class="lg" x="95.8" y="150">the language of the code</text>
+  <rect class="pill p-kg" x="318.0" y="138.5" width="43.4" height="16" rx="8"/><text class="k kg" x="325.0" y="150" textLength="29.4">TOOL</text><text class="lg" x="369.4" y="150">builds and runs the app</text>
+  <rect class="band" x="116" y="184" width="340" height="140" rx="14"/>
+  <text class="layer" x="132" y="206">NAVIGATION</text>
+  <text class="sub" x="246.0" y="206">picks which page is shown</text>
+  <rect class="band" x="116" y="364" width="340" height="564" rx="14"/>
+  <text class="layer" x="132" y="386">PRESENTATION</text>
+  <text class="sub" x="266.4" y="386">what the visitor sees</text>
+  <rect class="band" x="680" y="184" width="340" height="120" rx="14"/>
+  <text class="layer" x="696" y="206">BUILT-IN CONTENT</text>
+  <text class="sub" x="871.2" y="206">shipped with the site</text>
+  <rect class="band" x="680" y="344" width="340" height="120" rx="14"/>
+  <text class="layer" x="696" y="366">LOGIC</text>
+  <text class="sub" x="759.0" y="366">rules behind the pages</text>
+  <rect class="band" x="680" y="504" width="340" height="120" rx="14"/>
+  <text class="layer" x="696" y="526">DATA</text>
+  <text class="sub" x="748.8" y="526">where times and bookings go</text>
+  <rect class="card" x="124" y="218" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c1" x="124" y="221" width="4" height="90" rx="2"/>
+  <text class="nm" x="140" y="240">Router</text>
+  <rect class="go" x="384" y="226" width="54" height="18" rx="9"/><text class="go-t" x="411" y="238.8" text-anchor="middle" textLength="36">START</text>
+  <text class="ds" x="140" y="260">Opens a page when given its address.</text>
+  <rect class="pill p-kp" x="140" y="269.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="281" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="281">React Router</text>
+  <rect class="pill p-kb" x="140" y="289.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="301" textLength="36.5">FILES</text><text class="tn" x="198.5" y="301">src/App.tsx</text>
+  <rect class="card" x="124" y="398" width="324" height="96" rx="10" filter="url(#sh)"/>
+  <rect class="h-c3" x="124" y="401" width="4" height="90" rx="2"/>
+  <text class="nm" x="140" y="420">Pages</text>
+  <text class="ds" x="140" y="440">Show content and interact with the visitor.</text>
+  <rect class="pill p-kb" x="140" y="449.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="461" textLength="36.5">FILES</text><text class="tn" x="198.5" y="461">src/App.tsx</text>
+  <rect class="pill p-kb" x="140" y="469.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="481" textLength="36.5">FILES</text><text class="tn" x="198.5" y="481">src/components/Name.tsx</text>
+  <rect class="card" x="124" y="542" width="324" height="128" rx="10" filter="url(#sh)"/>
+  <rect class="h-c4" x="124" y="545" width="4" height="122" rx="2"/>
+  <text class="nm" x="140" y="564">Components</text>
+  <text class="ds" x="140" y="584">Draw each page's pieces and the frame around it.</text>
+  <rect class="pill p-kb" x="140" y="593.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="605" textLength="36.5">FILES</text><text class="tn" x="198.5" y="605">src/components/Name.tsx</text>
+  <rect class="card" x="124" y="718" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c6" x="124" y="721" width="4" height="70" rx="2"/>
+  <text class="nm" x="140" y="740">Styling</text>
+  <text class="ds" x="140" y="760">Gives components their look.</text>
+  <rect class="pill p-kb" x="140" y="769.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="781" textLength="36.5">FILES</text><text class="tn" x="198.5" y="781">src/styles/name.css</text>
+  <rect class="card" x="124" y="842" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="140" y="864">Local state</text>
+  <text class="ds" x="140" y="884">Holds values while its component is shown.</text>
+  <rect class="pill p-kp" x="140" y="893.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="905" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="905">React (useState, useReducer)</text>
+  <rect class="card" x="688" y="378" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c2" x="688" y="381" width="4" height="70" rx="2"/>
+  <text class="nm" x="704" y="400">Reducer</text>
+  <text class="ds" x="704" y="420">Replaces the offered times when the date changes.</text>
+  <rect class="pill p-kb" x="704" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="441" textLength="36.5">FILES</text><text class="tn" x="762.5" y="441">src/components/nameReducer.ts</text>
+  <rect class="card" x="688" y="538" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="704" y="560">Mock API</text>
+  <text class="ds" x="704" y="580">Gives times and accepts a booking, with no server.</text>
+  <rect class="pill p-kb" x="704" y="589.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="601" textLength="36.5">FILES</text><text class="tn" x="762.5" y="601">src/api.ts</text>
+  <rect class="card" x="688" y="218" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="704" y="240">Assets</text>
+  <text class="ds" x="704" y="260">Hold the pictures of the site.</text>
+  <rect class="pill p-kb" x="704" y="269.5" width="57.6" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="43.6">FOLDER</text><text class="tn" x="769.6" y="281">src/assets/</text>
+  <path class="link c1" d="M286.0,314.0 L286.0,334.0 M286.0,354.0 L286.0,398.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="286.0" cy="314.0" r="3.2"/>
+  <path class="link c4" d="M124.0,580.4 C42.7,580.4 63.0,506.8 63.0,433.2 M63.0,413.2 C63.0,339.6 42.7,266.0 124.0,266.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="580.4" r="3.2"/>
+  <path class="link c3" d="M286.0,494.0 L286.0,508.0 M286.0,528.0 L286.0,542.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="286.0" cy="494.0" r="3.2"/>
+  <path class="link c4" d="M221.2,670.0 L221.2,684.0 M221.2,704.0 L221.2,718.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="221.2" cy="670.0" r="3.2"/>
+  <path class="link c4" d="M124.0,631.6 C55.6,631.6 72.7,688.7 72.7,745.8 M72.7,765.8 C72.7,822.9 55.6,880.0 124.0,880.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="631.6" r="3.2"/>
+  <path class="link c3" d="M448.0,446.0 C496.0,446.0 496.0,400.6 496.0,355.3 M496.0,335.3 C496.0,289.9 496.0,244.6 688.0,244.6" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="448.0" cy="446.0" r="3.2"/>
+  <path class="link c4" d="M448.0,567.6 C556.0,567.6 556.0,498.5 556.0,429.4 M556.0,409.4 C556.0,340.3 556.0,271.2 688.0,271.2" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="567.6" r="3.2"/>
+  <path class="link c4" d="M448.0,606.0 C628.0,606.0 628.0,563.5 628.0,521.0 M628.0,501.0 C628.0,458.5 628.0,416.0 688.0,416.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="606.0" r="3.2"/>
+  <path class="link c2" d="M850.0,454.0 L850.0,474.0 M850.0,494.0 L850.0,538.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="850.0" cy="454.0" r="3.2"/>
+  <path class="link c4" d="M448.0,644.4 C467.6,644.4 467.6,625.1 487.2,625.1 M593.2,625.1 C640.6,625.1 640.6,576.0 688.0,576.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="644.4" r="3.2"/>
+  <text class="lbl t-c1" x="286.0" y="347.6" text-anchor="middle">opens</text>
+  <rect class="lbl-bg" x="16.0" y="413.2" width="94.0" height="20.0"/><text class="lbl t-c4" x="63.0" y="426.8" text-anchor="middle">give an address</text>
+  <text class="lbl t-c3" x="286.0" y="521.6" text-anchor="middle">are made of</text>
+  <text class="lbl t-c4" x="221.2" y="697.6" text-anchor="middle">style</text>
+  <rect class="lbl-bg" x="36.2" y="745.8" width="73.0" height="20.0"/><text class="lbl t-c4" x="72.7" y="759.4" text-anchor="middle">keep values</text>
+  <rect class="lbl-bg" x="479.0" y="335.3" width="34.0" height="20.0"/><text class="lbl t-c3" x="496.0" y="348.9" text-anchor="middle">show</text>
+  <rect class="lbl-bg" x="539.0" y="409.4" width="34.0" height="20.0"/><text class="lbl t-c4" x="556.0" y="423.0" text-anchor="middle">show</text>
+  <rect class="lbl-bg" x="587.0" y="501.0" width="82.0" height="20.0"/><text class="lbl t-c4" x="628.0" y="514.6" text-anchor="middle">ask for times</text>
+  <text class="lbl t-c2" x="850.0" y="487.6" text-anchor="middle">gets times</text>
+  <rect class="lbl-bg" x="487.2" y="616.1" width="106.0" height="18"/><text class="lbl t-c4" x="540.2" y="628.7" text-anchor="middle">send the booking</text>
+  <rect class="band" x="16" y="968" width="1008" height="120" rx="14"/>
+  <text class="layer" x="32" y="990">PLATFORM</text>
+  <text class="sub" x="125.6" y="990">what everything above is written in and runs on</text>
+  <rect class="card" x="24.0" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="40.0" y="1024">Language</text>
+  <text class="ds" x="40.0" y="1044">All the app's code is TypeScript.</text>
+  <rect class="pill p-ko" x="40.0" y="1053.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1065" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1065">TypeScript</text>
+  <rect class="card" x="358.7" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="374.7" y="1024">React</text>
+  <text class="ds" x="374.7" y="1044">Draws the pages in the browser.</text>
+  <rect class="pill p-kp" x="374.7" y="1053.5" width="64.7" height="16" rx="8"/><text class="k kp" x="381.7" y="1065" textLength="50.7">LIBRARY</text><text class="tn" x="447.4" y="1065">React</text>
+  <rect class="card" x="693.3" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="709.3" y="1024">Vite</text>
+  <text class="ds" x="709.3" y="1044">Builds and serves the site.</text>
+  <rect class="pill p-kg" x="709.3" y="1053.5" width="43.4" height="16" rx="8"/><text class="k kg" x="716.3" y="1065" textLength="29.4">TOOL</text><text class="tn" x="760.7" y="1065">Vite</text>
+</svg>

@@ -19,6 +19,67 @@ A restaurant website built with React: browse the highlights and testimonials, t
 - **Navigation** — jump to the About section or open a contact dialog from the top bar.
 - **Follows the prototype** — the Figma file (`wireframe-little-lemon-react.fig`) is included in the repository.
 
+## Architecture
+
+The app follows a layered architecture. The code has five layers:
+
+- **Navigation** picks which page is shown: the Router opens a page from its address.
+- **Presentation** is what the visitor sees: Pages, the Components they are made of, their Styling and the Local state that Components keep.
+- **Logic** holds the Reducer, which replaces the times on offer when the date changes.
+- **Data** is where times and bookings go: the Mock API stands in for a server.
+- **Built-in content** is what ships with the site: the Assets, i.e. its pictures.
+
+There is no server: the Mock API runs in the browser. The Reducer, the booking form, the navigation bar, the contact dialog and the error screen each have their own tests.
+
+<p align="center">
+  <a href="docs/architecture-dark.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their style from Styling, keep values in Local state, show Assets, ask the Reducer for times and send the booking to the Mock API. The Reducer gets times from the Mock API. Pages also show Assets. There is no server.">
+    </picture>
+  </a>
+  <br>
+  <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
+</p>
+
+<details>
+<summary><b>Built with</b></summary>
+
+| Role | Kind | Name |
+| --- | --- | --- |
+| Router | `LIBRARY` | [react-router-dom](https://www.npmjs.com/package/react-router-dom) |
+| Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
+| React | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
+| Vite | `TOOL` | [vite](https://www.npmjs.com/package/vite), [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react) |
+
+</details>
+
+<details>
+<summary><b>Architecture alternatives</b></summary>
+
+Why not another architecture:
+
+- **Redux** shares state between many pages. Here no state is shared between pages: the booking form and the menu each keep their own.
+- **Next.js** renders pages on a server. Here the site is static files on GitHub Pages, so there is no server to render on.
+- **Feature folders** group the code by feature. Here booking is the only feature, so grouping by kind of file is easier to follow.
+
+</details>
+
+### Workflow
+
+1. **Launch.** The app starts at the *Router*, which opens the page for the address.
+   - e.g. `src/App.tsx` opens the home page at `/`.
+2. **Display.** A *Page* is made of *Components*, which take their look from *Styling* and show *Assets*.
+   - e.g. the home page shows `Header`, `Main`, `Testimonials` and `AboutUs`.
+3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks the name, email, date, time and guests.
+   - e.g. `BookingForm` checks the email when you leave the field.
+4. **Times.** When you pick a date, the component asks the *Reducer*, which gets that day's times from the *Mock API*.
+   - e.g. `updateTimes` in `src/components/bookingReducer.ts`.
+5. **Booking.** When you submit a valid form, the booking goes to the Mock API.
+   - e.g. `submitAPI` in `src/api.ts`.
+6. **Next page.** The component gives the Router an address, and the flow starts again at step 2.
+   - e.g. `/confirmed`.
+
 ## Build & run
 
 Requires Node.js 20.19+ or 22.12+ and npm.
