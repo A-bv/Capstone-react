@@ -29,7 +29,7 @@ The app follows a layered architecture. The code has five layers:
 - **Data** is where times and bookings go: the Mock API stands in for a server.
 - **Built-in content** is what ships with the site: the Assets, i.e. its pictures.
 
-There is no server: the Mock API runs in the browser. The Reducer, the booking form, the navigation bar, the contact dialog and the error screen each have their own tests.
+There is no server: the Mock API runs in the browser, and a booking it accepts is not saved anywhere. The Reducer, the booking form, the navigation bar, the contact dialog and the error screen each have their own tests.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
