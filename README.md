@@ -1,6 +1,6 @@
 # Little Lemon (Web)
 
-A restaurant website built with React: browse the highlights and testimonials, then book a table with a validated reservation form. Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones — see the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions.
+A restaurant website built with React: browse the highlights and testimonials, then book a table with a validated reservation form. Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones. See the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions.
 
 **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/)**
 
@@ -9,14 +9,14 @@ A restaurant website built with React: browse the highlights and testimonials, t
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-![Little Lemon — book a table in the heart of Chicago](public/og-image.png)
+![Little Lemon: book a table in the heart of Chicago](public/og-image.png)
 
 ## Features
 
-- **Book a table** — a reservation form that validates each field as you type and confirms the booking.
-- **Browse the restaurant** — highlights, specials and customer reviews on the home page.
-- **Works on any screen** — the layout and navigation adapt from phone to desktop.
-- **Get in touch** — a contact dialog and a jump to the About section from the top bar.
+- **Book a table**: a reservation form that validates each field as you type and confirms the booking.
+- **Browse the restaurant**: highlights, specials and customer reviews on the home page.
+- **Works on any screen**: the layout and navigation adapt from phone to desktop.
+- **Get in touch**: a contact dialog and a jump to the About section from the top bar.
 
 It follows the included Figma prototype (`wireframe-little-lemon-react.fig`).
 
@@ -100,7 +100,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 npm test
 ```
 
-React Testing Library + Vitest drive the booking flow — field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking — alongside the shared UI. CI runs them with formatting, linting and type checks on every push.
+React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI. CI runs them with formatting, linting and type checks on every push.
 
 ## Deploy
 
