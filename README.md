@@ -81,7 +81,7 @@ Why not another architecture:
    - e.g. the home page shows `Header`, `Main`, `Testimonials` and `AboutUs`.
 3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks each field.
    - e.g. `BookingForm` checks the email when you leave the field.
-4. **Update.** When a value changes, the component sends an action to the *Reducer*, which gets new data from the *Mock API*.
+4. **Update.** When a change needs new data, the component sends an action to the *Reducer*, which gets it from the *Mock API*.
    - e.g. picking a date calls `updateTimes` in `src/components/bookingReducer.ts`, which gets that day's times.
 5. **Submit.** When you submit a valid form, the component sends its data to the Mock API.
    - e.g. `submitAPI` in `src/api.ts` takes the booking.
