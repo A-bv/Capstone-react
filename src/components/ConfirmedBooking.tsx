@@ -1,7 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import '../styles/booking.css';
 
 function ConfirmedBooking() {
+    // Reached only right after a successful booking, which passes this flag.
+    // A direct visit carries no flag, so send the guest to the form instead.
+    const state = useLocation().state as { booked?: boolean } | null;
+    if (!state?.booked) {
+        return <Navigate to="/booking" replace />;
+    }
+
     return (
         <div className="booking-page">
             <main className="booking-main">

@@ -11,7 +11,8 @@ function Booking() {
 
     const submitForm = (formData: BookingFormData): boolean => {
         if (submitAPI(formData)) {
-            navigate('/confirmed');
+            // Pass a flag so the confirmation page knows a booking really happened.
+            navigate('/confirmed', { state: { booked: true } });
             return true;
         }
         return false;
