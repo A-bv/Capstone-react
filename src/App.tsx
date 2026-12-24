@@ -37,7 +37,7 @@ interface HomePageScreenProps {
     aboutUsRef: RefObject<HTMLDivElement>;
 }
 
-function HomePageScreen({ aboutUsRef }: HomePageScreenProps) {
+export function HomePageScreen({ aboutUsRef }: HomePageScreenProps) {
     return (
         <>
             <Header
@@ -56,7 +56,7 @@ function HomePageScreen({ aboutUsRef }: HomePageScreenProps) {
     );
 }
 
-function BookingPage() {
+export function BookingPage() {
     return (
         <>
             <Header
