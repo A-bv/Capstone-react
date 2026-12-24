@@ -154,6 +154,25 @@ describe('BookingForm Component', () => {
         expect(screen.getByText(/could not save your reservation/i)).toBeInTheDocument();
     });
 
+    test('trims whitespace around the name and email on submit', () => {
+        const submitForm = vi.fn(() => true);
+        const { container } = renderForm({ submitForm });
+
+        fireEvent.change(screen.getByLabelText(/name/i), { target: { value: '  John Smith  ' } });
+        fireEvent.change(screen.getByLabelText(/email/i), {
+            target: { value: '  john@example.com  ' },
+        });
+        fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: FUTURE_DATE } });
+        fireEvent.change(screen.getByLabelText(/choose time/i), { target: { value: '18:00' } });
+        fireEvent.change(screen.getByLabelText(/number of guests/i), { target: { value: '2' } });
+
+        fireEvent.submit(container.querySelector('.booking-form')!);
+
+        expect(submitForm).toHaveBeenCalledWith(
+            expect.objectContaining({ name: 'John Smith', email: 'john@example.com' }),
+        );
+    });
+
     test('does not submit when required fields are invalid', () => {
         const submitForm = vi.fn();
         const { container } = renderForm({ submitForm });

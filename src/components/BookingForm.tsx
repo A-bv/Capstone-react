@@ -238,7 +238,13 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!validateForm()) return;
-        const saved = submitForm({ ...formData, time: selectedTime });
+        // Trim name and email so what is saved matches what was validated.
+        const saved = submitForm({
+            ...formData,
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            time: selectedTime,
+        });
         setSubmitError(saved ? '' : 'Sorry, we could not save your reservation. Please try again.');
     };
 
