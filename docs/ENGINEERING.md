@@ -34,10 +34,11 @@ labelled star ratings.
 
 ## Testing
 
-22 tests (Vitest + React Testing Library) cover the booking flow, the nav, the
-contact dialog, the error boundary, and the times reducer — valid submits pass
-the data through and land on the confirmation page, invalid and past-date
-submits are blocked, and changing the date requests that day's times.
+The suite (Vitest + React Testing Library) covers the booking flow, the nav,
+the contact dialog, the error boundary, the times reducer, and the
+accessibility of each page. Valid submits pass the data through and land on the
+confirmation page, invalid and past-date submits are blocked, and changing the
+date requests that day's times.
 
 ## Roadmap
 
