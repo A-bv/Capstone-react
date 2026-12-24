@@ -164,6 +164,9 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
 
     const [touched, setTouched] = useState<Record<string, boolean>>({});
 
+    // Shown when a valid reservation still could not be saved.
+    const [submitError, setSubmitError] = useState('');
+
     // Validate a single field and return its error message ('' when valid)
     const validateField = (name: string, value: string | number): string => {
         switch (name) {
@@ -234,9 +237,9 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (validateForm()) {
-            submitForm({ ...formData, time: selectedTime });
-        }
+        if (!validateForm()) return;
+        const saved = submitForm({ ...formData, time: selectedTime });
+        setSubmitError(saved ? '' : 'Sorry, we could not save your reservation. Please try again.');
     };
 
     return (
@@ -316,6 +319,12 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     onChange={handleChange}
                     options={['Birthday', 'Anniversary']}
                 />
+
+                {submitError && (
+                    <p className="error-message" role="alert">
+                        {submitError}
+                    </p>
+                )}
 
                 <input type="submit" value="Make Your Reservation" className="submit-btn" />
             </form>

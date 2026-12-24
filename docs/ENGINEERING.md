@@ -43,9 +43,6 @@ submits are blocked, and changing the date requests that day's times.
 
 Done: an error boundary around the routes, the booking reducer split into
 its own module (Fast Refresh), lazy-loaded below-the-fold images, a full
-TypeScript migration (source is 100% TypeScript, type-checked in CI), and
-broader test coverage (nav + contact dialog).
-
-Planned:
-
-1. Surface submit failures in the UI (once the API can actually fail)
+TypeScript migration (source is 100% TypeScript, type-checked in CI),
+broader test coverage (nav + contact dialog), and a message shown when a
+reservation cannot be saved.
