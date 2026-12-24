@@ -1,45 +1,5 @@
 /* src/styles/booking.css */
 
-.booking-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2rem;
-    background-color: #004d40; /* Dark green background color */
-    color: white; /* White text color */
-    margin-bottom: 2rem;
-}
-
-.header-left {
-    flex: 1;
-}
-
-.header-text {
-    max-width: 400px;
-}
-
-.header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.header p {
-    font-size: 1.2rem;
-    color: white;
-}
-
-.header-right {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-.header-image img {
-    max-width: 100%;
-    height: auto;
-}
-
 .booking-main {
     padding: 2rem;
 }
