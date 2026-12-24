@@ -69,6 +69,27 @@ describe('BookingForm Component', () => {
         expect(container.querySelector('.booking-form')).toHaveAttribute('novalidate');
     });
 
+    test('accepts names with spaces, accents and apostrophes', () => {
+        renderForm();
+        const nameInput = screen.getByLabelText(/name/i);
+
+        for (const name of ['John Smith', 'José', "O'Brien", 'Anne-Marie']) {
+            fireEvent.change(nameInput, { target: { value: name } });
+            fireEvent.blur(nameInput);
+            expect(screen.queryByText(/name is invalid/i)).not.toBeInTheDocument();
+        }
+    });
+
+    test('rejects a single-character name', () => {
+        renderForm();
+        const nameInput = screen.getByLabelText(/name/i);
+
+        fireEvent.change(nameInput, { target: { value: 'J' } });
+        fireEvent.blur(nameInput);
+
+        expect(screen.queryByText(/name is invalid/i)).toBeInTheDocument();
+    });
+
     test('fills out the form correctly', () => {
         renderForm();
         fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'John' } });

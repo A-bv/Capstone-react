@@ -168,7 +168,10 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     const validateField = (name: string, value: string | number): string => {
         switch (name) {
             case 'name': {
-                const namePattern = /^[A-Za-z]{2,}$/; // only letters, at least 2 characters
+                // Letters of any script plus spaces, apostrophes and hyphens;
+                // starts and ends with a letter, so at least two characters.
+                // Accepts "John Smith", "José", "O'Brien", "Anne-Marie".
+                const namePattern = /^\p{L}[\p{L}\p{M} '\u2019-]*\p{L}$/u;
                 return namePattern.test(String(value).trim()) ? '' : 'Name is invalid.';
             }
             case 'email':
