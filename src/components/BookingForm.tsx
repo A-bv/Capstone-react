@@ -128,6 +128,10 @@ type FormErrors = {
     guests: string;
 };
 
+// Guests is held as the raw typed text (so the field can be empty) and
+// converted to a number on submit.
+type BookingFormState = Omit<BookingFormData, 'guests'> & { guests: string };
+
 interface BookingFormProps {
     availableTimes?: string[];
     dispatch: Dispatch<TimesAction>;
@@ -137,12 +141,12 @@ interface BookingFormProps {
 const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormProps) => {
     const minDate = todayISO();
 
-    const [formData, setFormData] = useState<BookingFormData>({
+    const [formData, setFormData] = useState<BookingFormState>({
         name: '',
         email: '',
         date: '',
         time: availableTimes[0] || '', // First available slot
-        guests: 1,
+        guests: '1', // Raw text; converted to a number on submit.
         occasion: 'Birthday', // Default occasion
     });
 
@@ -216,18 +220,18 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
-        const newValue = name === 'guests' ? Number(value) : value;
 
         // Refresh available times when the date changes
         if (name === 'date') {
             dispatch({ type: 'UPDATE_TIMES', date: value });
         }
 
-        setFormData((prev) => ({ ...prev, [name]: newValue }) as BookingFormData);
+        // Keep the raw text, so clearing a field (e.g. guests) leaves it empty.
+        setFormData((prev) => ({ ...prev, [name]: value }) as BookingFormState);
 
         // Re-validate on change only once the field has been touched
         if (touched[name]) {
-            setErrors((prev) => ({ ...prev, [name]: validateField(name, newValue) }));
+            setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
         }
     };
 
@@ -246,6 +250,7 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
             name: formData.name.trim(),
             email: formData.email.trim(),
             time: selectedTime,
+            guests: Number(formData.guests),
         });
         setSubmitError(saved ? '' : 'Sorry, we could not save your reservation. Please try again.');
     };

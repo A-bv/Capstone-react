@@ -64,6 +64,15 @@ describe('BookingForm Component', () => {
         expect(screen.queryByText(/number of guests must be a whole number/i)).toBeInTheDocument();
     });
 
+    test('keeps the guests field empty when cleared', () => {
+        renderForm();
+        const guests = screen.getByLabelText(/number of guests/i);
+
+        fireEvent.change(guests, { target: { value: '' } });
+
+        expect(guests).toHaveValue(null);
+    });
+
     test('turns off native validation so its own errors are the ones shown', () => {
         const { container } = renderForm();
         expect(container.querySelector('.booking-form')).toHaveAttribute('novalidate');
