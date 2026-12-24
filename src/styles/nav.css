@@ -47,7 +47,7 @@
 
 .nav-items a:hover,
 .nav-items button:hover {
-    background-color: #5a9c69; /* Darker green on hover */
+    background-color: #3d7a4e; /* darker green: meets WCAG AA (5.1:1) with white text */
     border-radius: 5px;
 }
 

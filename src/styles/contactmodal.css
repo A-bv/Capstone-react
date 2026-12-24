@@ -33,7 +33,7 @@
 .close-btn {
     padding: 10px 20px;
     background-color: #ee9972; /* Button background color */
-    color: #fff; /* Button text color */
+    color: #333; /* dark text: meets WCAG AA (5.7:1) on the salmon button */
     border: none;
     border-radius: 4px;
     cursor: pointer;

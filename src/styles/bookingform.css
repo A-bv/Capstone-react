@@ -82,7 +82,7 @@
 }
 
 .error-message {
-    color: red;
+    color: #c0392b; /* dark red: meets WCAG AA (5.2:1) on the form background */
     font-size: 0.875em;
     margin-top: 0.25em;
 }
