@@ -10,14 +10,40 @@ const parseLocalDate = (iso: string): Date => {
     return new Date(year, month - 1, day);
 };
 
+const isToday = (date: Date): boolean => {
+    const now = new Date();
+    return (
+        date.getFullYear() === now.getFullYear() &&
+        date.getMonth() === now.getMonth() &&
+        date.getDate() === now.getDate()
+    );
+};
+
+// When the chosen date is today, drop times that have already passed; future
+// dates keep every slot.
+const upcomingTimes = (times: string[], date: Date): string[] => {
+    if (!isToday(date)) return times;
+    const now = new Date();
+    const minutesNow = now.getHours() * 60 + now.getMinutes();
+    return times.filter((time) => {
+        const [hours, minutes] = time.split(':').map(Number);
+        return hours * 60 + minutes > minutesNow;
+    });
+};
+
 // Available times for today, used as the reducer's initial state.
-export const initializeTimes = (): string[] => fetchAPI(new Date());
+export const initializeTimes = (): string[] => {
+    const today = new Date();
+    return upcomingTimes(fetchAPI(today), today);
+};
 
 // Recompute available times whenever the selected date changes.
 export const updateTimes = (state: string[], action: TimesAction): string[] => {
     switch (action.type) {
-        case 'UPDATE_TIMES':
-            return fetchAPI(parseLocalDate(action.date));
+        case 'UPDATE_TIMES': {
+            const date = parseLocalDate(action.date);
+            return upcomingTimes(fetchAPI(date), date);
+        }
         default:
             return state;
     }
