@@ -26,8 +26,9 @@ The app follows a layered architecture. The code has five layers:
 
 - **Navigation** picks which page is shown: the Router opens a page from its address.
 - **Presentation** is what the visitor sees: Pages, the Components they are made of, their Styling and the Local state that Components keep.
-- **Logic** holds the Reducer, which replaces the times on offer when the date changes.
-- **Data** is where times and bookings go: the Mock API stands in for a server.
+- **Logic** holds the Reducer, which works out the new values after each action.
+  - e.g. it replaces the times on offer when the date changes.
+- **Data** is where the data comes from: the Mock API stands in for a server.
 - **Built-in content** is what ships with the site: the Assets, i.e. its pictures.
 
 The layers are roles, and not every one has its own folder: two of the three pages are functions in `src/App.tsx`, and the Reducer sits in `src/components/`. There is no server: the Mock API runs in the browser, and a booking it accepts is not saved anywhere.
@@ -36,7 +37,7 @@ The layers are roles, and not every one has its own folder: two of the three pag
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their style from Styling, keep values in Local state, show Assets, ask the Reducer for times and send the booking to the Mock API. The Reducer gets times from the Mock API. Pages also show Assets. There is no server.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their style from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API. Pages also show Assets. There is no server.">
     </picture>
   </a>
   <br>
@@ -50,7 +51,7 @@ The layers are roles, and not every one has its own folder: two of the three pag
 | --- | --- | --- |
 | Router | `LIBRARY` | [react-router-dom](https://www.npmjs.com/package/react-router-dom) |
 | Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
-| Components | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
+| React | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
 
 </details>
 
@@ -73,10 +74,10 @@ Why not another architecture:
    - e.g. the home page shows `Header`, `Main`, `Testimonials` and `AboutUs`.
 3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks each field.
    - e.g. `BookingForm` checks the email when you leave the field.
-4. **Times.** When you pick a date, the component asks the *Reducer*, which gets that day's times from the *Mock API*.
-   - e.g. `updateTimes` in `src/components/bookingReducer.ts`.
-5. **Booking.** When you submit a valid form, the booking goes to the Mock API.
-   - e.g. `submitAPI` in `src/api.ts`.
+4. **Update.** When a value changes, the component sends an action to the *Reducer*, which gets new data from the *Mock API*.
+   - e.g. picking a date calls `updateTimes` in `src/components/bookingReducer.ts`, which gets that day's times.
+5. **Submit.** When you submit a valid form, the component sends its data to the Mock API.
+   - e.g. `submitAPI` in `src/api.ts` takes the booking.
 6. **Next page.** The component gives the Router an address, and the flow starts again at step 2.
    - e.g. `/confirmed`.
 
