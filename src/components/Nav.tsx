@@ -16,8 +16,11 @@ function Nav({ aboutUsRef }: NavProps) {
     const navigate = useNavigate();
     const location = useLocation();
 
+    const closeMenu = () => setIsMenuOpen(false);
+
     const handleContactClick = () => {
         setShowModal(true);
+        closeMenu();
     };
 
     const scrollToAboutUs = useCallback(() => {
@@ -33,6 +36,7 @@ function Nav({ aboutUsRef }: NavProps) {
     }, [location.pathname, scrollToAboutUs]);
 
     const handleNavigationToAboutUs = () => {
+        closeMenu();
         if (location.pathname === '/') {
             scrollToAboutUs();
         } else {
@@ -65,10 +69,14 @@ function Nav({ aboutUsRef }: NavProps) {
             {/* Navigation items */}
             <ul id="nav-items" className={`nav-items ${isMenuOpen ? 'active' : ''}`}>
                 <li>
-                    <Link to="/">Home</Link>
+                    <Link to="/" onClick={closeMenu}>
+                        Home
+                    </Link>
                 </li>
                 <li>
-                    <Link to="/booking">Booking</Link>
+                    <Link to="/booking" onClick={closeMenu}>
+                        Booking
+                    </Link>
                 </li>
                 <li>
                     <button type="button" onClick={handleNavigationToAboutUs}>

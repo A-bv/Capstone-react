@@ -19,6 +19,17 @@ describe('Nav', () => {
         expect(screen.getByRole('button', { name: /contact/i })).toBeInTheDocument();
     });
 
+    test('closes the mobile menu after a nav link is clicked', () => {
+        renderNav();
+        const toggle = screen.getByRole('button', { name: /toggle menu/i });
+
+        fireEvent.click(toggle);
+        expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.click(screen.getByRole('link', { name: /home/i }));
+        expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    });
+
     test('opens and closes the contact dialog', () => {
         renderNav();
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
