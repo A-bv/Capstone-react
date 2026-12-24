@@ -13,7 +13,7 @@ A restaurant website built with React: browse the highlights and testimonials, t
 
 ## Features
 
-- **Book a table**: a reservation form that validates each field as you type and confirms the booking.
+- **Book a table**: a reservation form that validates each field and confirms the booking.
 - **Browse the restaurant**: highlights, specials and customer reviews on the home page.
 - **Works on any screen**: the layout and navigation adapt from phone to desktop.
 - **Get in touch**: a contact dialog and a jump to the About section from the top bar.
