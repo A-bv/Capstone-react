@@ -12,8 +12,10 @@ function ConfirmedBooking() {
     return (
         <div className="booking-page">
             <main className="booking-main">
-                <section className="booking-form-section" aria-live="polite">
-                    <h2>Booking Confirmed!</h2>
+                <section className="booking-form-section">
+                    {/* The page's main heading; the page-change handler moves
+                        focus here, which announces it to screen readers. */}
+                    <h1 tabIndex={-1}>Booking Confirmed!</h1>
                     <p>Thank you — your reservation at Little Lemon has been confirmed.</p>
                     <p>We look forward to welcoming you.</p>
                     <Link to="/" className="submit-btn">

@@ -2,3 +2,7 @@
 // expect(element).toHaveTextContent(/react/i). The /vitest entry also
 // augments Vitest's `expect` with the matcher types.
 import '@testing-library/jest-dom/vitest';
+
+// jsdom has no layout, so window.scrollTo is not implemented. The page-change
+// handler calls it on every navigation; stub it to a no-op for tests.
+window.scrollTo = (() => {}) as typeof window.scrollTo;

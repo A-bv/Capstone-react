@@ -1,5 +1,5 @@
-import { useRef, type RefObject } from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect, useRef, type RefObject } from 'react';
+import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Main from './components/Main';
@@ -12,11 +12,34 @@ import ErrorBoundary from './components/ErrorBoundary';
 import restaurantFood from './assets/restaurantFood.jpg';
 import wallpaper from './assets/wallpaper.jpg';
 
+// On every page change, set the document title, scroll to the top, and move
+// focus to the page's main heading, so keyboard and screen-reader users land
+// at the top of the new page instead of where the followed link was.
+function RouteChange() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        const titles: Record<string, string> = {
+            '/': 'Little Lemon',
+            '/booking': 'Little Lemon: Book a Table',
+            '/confirmed': 'Little Lemon: Booking Confirmed',
+        };
+        document.title = titles[pathname] ?? 'Little Lemon';
+        window.scrollTo(0, 0);
+
+        const heading = document.querySelector('h1');
+        if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+    }, [pathname]);
+
+    return null;
+}
+
 function App() {
     const aboutUsRef = useRef<HTMLDivElement>(null);
 
     return (
         <HashRouter>
+            <RouteChange />
             <div className="App">
                 <Nav aboutUsRef={aboutUsRef} />
                 <ErrorBoundary>

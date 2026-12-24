@@ -13,7 +13,9 @@ function Header({ title, subtitle, description, imageSrc, imageAlt }: HeaderProp
         <header className="header">
             <div className="header-left">
                 <div className="header-text">
-                    <h1>{title}</h1>
+                    {/* tabIndex -1 lets the page-change handler move focus here
+                        (not in the tab order). */}
+                    <h1 tabIndex={-1}>{title}</h1>
                     <h2>{subtitle}</h2>
                     <p>{description}</p>
                 </div>
