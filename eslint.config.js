@@ -6,8 +6,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
-// Flat config (ESLint 9). The codebase is migrating from JS to TypeScript, so
-// both .js/.jsx and .ts/.tsx source files are supported here.
+// Flat config (ESLint 9).
 export default [
     { ignores: ['dist/**', 'coverage/**'] },
 
@@ -19,24 +18,6 @@ export default [
     jsxA11y.flatConfigs.recommended,
 
     { settings: { react: { version: 'detect' } } },
-
-    // JS/JSX: espree parser, classic JSX runtime (these files still import React).
-    {
-        files: ['**/*.{js,jsx}'],
-        languageOptions: {
-            ecmaVersion: 2022,
-            sourceType: 'module',
-            parserOptions: { ecmaFeatures: { jsx: true } },
-            globals: { ...globals.browser },
-        },
-        // react-hooks 7.x still ships an eslintrc-style config, so register the
-        // plugin explicitly and pull in its recommended rules.
-        plugins: { 'react-hooks': reactHooks },
-        rules: {
-            ...reactHooks.configs['recommended-latest'].rules,
-            'react/prop-types': 'off',
-        },
-    },
 
     // TS/TSX: typescript-eslint parser + rules.
     ...tseslint.configs.recommended.map((config) => ({
