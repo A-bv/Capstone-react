@@ -45,6 +45,7 @@ function HomePageScreen({ aboutUsRef }: HomePageScreenProps) {
                 subtitle="Chicago"
                 description="Welcome to our delightful restaurant located in the heart of Chicago. Enjoy our fresh and delicious meals prepared with love and care."
                 imageSrc={restaurantFood}
+                imageAlt="A server presenting a board of Little Lemon appetizers"
             />
             <Main />
             <Testimonials />
@@ -63,6 +64,7 @@ function BookingPage() {
                 subtitle="Reserve your table at Little Lemon today!"
                 description="Reserve your table at Little Lemon today!"
                 imageSrc={wallpaper}
+                imageAlt="Little Lemon's sunlit terrace dining area"
             />
             <Booking />
         </>

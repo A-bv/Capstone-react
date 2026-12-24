@@ -55,7 +55,7 @@ function Nav({ aboutUsRef }: NavProps) {
 
     return (
         <nav className="navbar">
-            <img src={logo} alt="Logo" className="nav-logo" />
+            <img src={logo} alt="Little Lemon" className="nav-logo" />
             {/* Toggle button for mobile view */}
             <button
                 className="menu-toggle"

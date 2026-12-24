@@ -5,9 +5,10 @@ interface HeaderProps {
     subtitle: string;
     description: string;
     imageSrc: string;
+    imageAlt: string;
 }
 
-function Header({ title, subtitle, description, imageSrc }: HeaderProps) {
+function Header({ title, subtitle, description, imageSrc, imageAlt }: HeaderProps) {
     return (
         <header className="header">
             <div className="header-left">
@@ -19,7 +20,7 @@ function Header({ title, subtitle, description, imageSrc }: HeaderProps) {
             </div>
             <div className="header-right">
                 <div className="header-image">
-                    <img src={imageSrc} alt="Banner" className="header-img" />
+                    <img src={imageSrc} alt={imageAlt} className="header-img" />
                 </div>
             </div>
         </header>

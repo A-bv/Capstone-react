@@ -13,6 +13,7 @@ const renderNav = () =>
 describe('Nav', () => {
     test('renders the navigation items', () => {
         renderNav();
+        expect(screen.getByRole('img', { name: /little lemon/i })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /home/i })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /booking/i })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /about/i })).toBeInTheDocument();
