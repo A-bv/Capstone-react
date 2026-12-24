@@ -100,7 +100,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 npm test
 ```
 
-React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI. CI runs them with formatting, linting and type checks on every push.
+React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI, and axe-core checks the three pages against the WCAG 2.1 A and AA rules. Colour contrast, which jsdom cannot measure, was checked separately and meets AA. CI runs them with formatting, linting and type checks on every push.
 
 ## Deploy
 
