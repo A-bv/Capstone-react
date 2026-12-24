@@ -178,7 +178,9 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                 return namePattern.test(String(value).trim()) ? '' : 'Name is invalid.';
             }
             case 'email':
-                return /\S+@\S+\.\S+/.test(String(value)) ? '' : 'Email is invalid.';
+                // Anchored so trailing text ("a@b.c junk") is rejected; trimmed
+                // to match how the name is validated and how both are submitted.
+                return /^\S+@\S+\.\S+$/.test(String(value).trim()) ? '' : 'Email is invalid.';
             case 'date': {
                 const date = String(value);
                 if (date === '') return 'Date is required.';

@@ -90,6 +90,16 @@ describe('BookingForm Component', () => {
         expect(screen.queryByText(/name is invalid/i)).toBeInTheDocument();
     });
 
+    test('rejects an email with trailing text (anchored pattern)', () => {
+        renderForm();
+        const emailInput = screen.getByLabelText(/email/i);
+
+        fireEvent.change(emailInput, { target: { value: 'john@example.com hello' } });
+        fireEvent.blur(emailInput);
+
+        expect(screen.getByText(/email is invalid/i)).toBeInTheDocument();
+    });
+
     test('fills out the form correctly', () => {
         renderForm();
         fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'John' } });
