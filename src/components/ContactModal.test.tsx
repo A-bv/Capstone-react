@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import ContactModal from './ContactModal';
 
 describe('ContactModal', () => {
@@ -32,5 +33,22 @@ describe('ContactModal', () => {
 
         fireEvent.click(container.querySelector('.modal-overlay')!);
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    test('keeps keyboard focus inside the dialog', async () => {
+        const user = userEvent.setup();
+        render(<ContactModal onClose={() => {}} />);
+        const closeButton = screen.getByRole('button', { name: /close/i });
+
+        // Tab from the dialog lands on its only focusable control...
+        await user.tab();
+        expect(closeButton).toHaveFocus();
+
+        // ...and tabbing on, forwards or backwards, stays trapped on it.
+        await user.tab();
+        expect(closeButton).toHaveFocus();
+
+        await user.tab({ shift: true });
+        expect(closeButton).toHaveFocus();
     });
 });

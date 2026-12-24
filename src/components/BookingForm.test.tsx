@@ -192,4 +192,28 @@ describe('BookingForm Component', () => {
 
         expect(dispatch).toHaveBeenCalledWith({ type: 'UPDATE_TIMES', date: FUTURE_DATE });
     });
+
+    test('falls back to the first slot when the chosen time is no longer offered', () => {
+        const { rerender } = render(
+            <BookingForm
+                availableTimes={['17:00', '18:00', '19:00']}
+                dispatch={() => {}}
+                submitForm={() => true}
+            />,
+        );
+
+        fireEvent.change(screen.getByLabelText(/choose time/i), { target: { value: '19:00' } });
+        expect(screen.getByLabelText(/choose time/i)).toHaveValue('19:00');
+
+        // A new date brings different slots, so the earlier choice is gone.
+        rerender(
+            <BookingForm
+                availableTimes={['20:00', '21:00']}
+                dispatch={() => {}}
+                submitForm={() => true}
+            />,
+        );
+
+        expect(screen.getByLabelText(/choose time/i)).toHaveValue('20:00');
+    });
 });
