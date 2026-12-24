@@ -6,3 +6,6 @@ src/assets
 *.fig
 *.md
 .claude
+test-results
+playwright-report
+blob-report
