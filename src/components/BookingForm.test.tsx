@@ -50,8 +50,23 @@ describe('BookingForm Component', () => {
         fireEvent.blur(guestsInput);
 
         expect(
-            screen.queryByText(/number of guests must be between 1 and 10/i),
+            screen.queryByText(/number of guests must be a whole number between 1 and 10/i),
         ).toBeInTheDocument();
+    });
+
+    test('shows error for a fractional number of guests', () => {
+        renderForm();
+        const guestsInput = screen.getByLabelText(/number of guests/i);
+
+        fireEvent.change(guestsInput, { target: { value: '2.5' } });
+        fireEvent.blur(guestsInput);
+
+        expect(screen.queryByText(/number of guests must be a whole number/i)).toBeInTheDocument();
+    });
+
+    test('turns off native validation so its own errors are the ones shown', () => {
+        const { container } = renderForm();
+        expect(container.querySelector('.booking-form')).toHaveAttribute('novalidate');
     });
 
     test('fills out the form correctly', () => {

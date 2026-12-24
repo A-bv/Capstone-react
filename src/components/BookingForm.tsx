@@ -183,8 +183,8 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                 return value ? '' : 'Please choose a time.';
             case 'guests': {
                 const guests = Number(value);
-                return guests < 1 || guests > 10
-                    ? 'Number of guests must be between 1 and 10.'
+                return !Number.isInteger(guests) || guests < 1 || guests > 10
+                    ? 'Number of guests must be a whole number between 1 and 10.'
                     : '';
             }
             default:
@@ -239,7 +239,9 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     return (
         <section className="booking-form-section">
             <h2>Reservation Form</h2>
-            <form className="booking-form" onSubmit={handleSubmit}>
+            {/* noValidate: the form's own role="alert" messages are shown, not
+                the browser's native bubbles, so errors stay accessible and tested. */}
+            <form className="booking-form" onSubmit={handleSubmit} noValidate>
                 <InputField
                     label="Name"
                     id="name"
