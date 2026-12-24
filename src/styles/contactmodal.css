@@ -32,8 +32,8 @@
 
 .close-btn {
     padding: 10px 20px;
-    background-color: #ee9972; /* Button background color */
-    color: #333; /* dark text: meets WCAG AA (5.7:1) on the salmon button */
+    background-color: #495e57; /* brand green, matching the submit button */
+    color: #fff; /* white on brand green: meets WCAG AA (7.0:1) */
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -41,5 +41,5 @@
 }
 
 .close-btn:hover {
-    background-color: #d88e68; /* Darker shade on hover */
+    background-color: #3a4a44; /* darker green on hover: still AA with white text */
 }
