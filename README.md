@@ -13,10 +13,10 @@ A restaurant website built with React: browse the highlights and testimonials, t
 
 ## Features
 
-- **Book a table**: a reservation form that validates each field and confirms the booking.
-- **Browse the restaurant**: highlights, specials and customer reviews on the home page.
+- **Book a table**: a reservation form that validates each field and confirms your booking. It's a demo, so the booking is not saved.
+- **Browse the restaurant**: daily specials and customer reviews on the home page (sample content, not live data).
 - **Works on any screen**: the layout and navigation adapt from phone to desktop.
-- **Get in touch**: a contact dialog and a jump to the About section from the top bar.
+- **Get in touch**: a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
 
 It follows the included Figma prototype (`wireframe-little-lemon-react.fig`).
 
