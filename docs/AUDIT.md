@@ -1,5 +1,11 @@
 # Portfolio-Grade Audit — Little Lemon (Capstone-react)
 
+> **Historical snapshot (2026-07-01).** This is the original audit, kept for
+> the record with its findings marked resolved as they were fixed. It
+> describes the project as it was then: JavaScript, Vite 5, 8 tests, no CI.
+> For the current state see [README.md](../README.md) and
+> [ENGINEERING.md](ENGINEERING.md).
+
 _Staff-engineer audit. Audit only — no code was modified. Date: 2026-07-01. Branch: `main`, clean (only untracked `.claude/`), up to date with `origin/main`._
 
 ## Ground truth (established, not assumed)
