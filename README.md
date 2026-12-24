@@ -1,15 +1,22 @@
 # Little Lemon (Web)
 
-A restaurant website built with React: browse the highlights and testimonials, then book a table with a validated reservation form. Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones. See the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions.
-
-**Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/)**
+**An accessible, responsive restaurant booking site built with React, TypeScript and Vite.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-![Little Lemon: book a table in the heart of Chicago](public/og-image.png)
+Browse the highlights and testimonials, then book a table with a validated reservation form. Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones, alongside the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions. **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
+
+<p align="center">
+  <img src="docs/screenshots/home-desktop.jpg" alt="Home page on desktop: the Little Lemon hero and daily specials" width="88%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/booking-desktop.jpg" alt="Booking page on desktop: the reservation form" width="43%">
+  <img src="docs/screenshots/home-phone.jpg" alt="Home page on a phone" width="20%">
+  <img src="docs/screenshots/booking-phone.jpg" alt="Booking page on a phone" width="20%">
+</p>
 
 ## Features
 
@@ -83,7 +90,7 @@ Why not another architecture:
 
 ## Build & run
 
-Requires Node.js 20.19+ or 22.12+ and npm.
+Requires Node.js 22 or later and npm.
 
 ```bash
 git clone https://github.com/A-bv/Capstone-react.git
@@ -100,7 +107,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 npm test
 ```
 
-React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI, and axe-core checks the three pages against the WCAG 2.1 A and AA rules. Colour contrast, which jsdom cannot measure, was checked separately and meets AA. CI runs them with formatting, linting and type checks on every push.
+React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI, and axe-core checks the three pages against the WCAG 2.1 A and AA rules. Color contrast, which jsdom cannot measure, was checked separately and meets AA. CI runs them with formatting, linting and type checks on every push.
 
 ## Deploy
 
@@ -114,6 +121,10 @@ npm run deploy
 
 Scripts, project structure, accessibility, testing, and the roadmap:
 [docs/ENGINEERING.md](docs/ENGINEERING.md).
+
+## Author
+
+Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4).
 
 ## License
 
