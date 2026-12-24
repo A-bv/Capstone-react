@@ -30,7 +30,7 @@ The app follows a layered architecture. The code has five layers:
 - **Data** is where times and bookings go: the Mock API stands in for a server.
 - **Built-in content** is what ships with the site: the Assets, i.e. its pictures.
 
-The layers are roles, and not every one has its own folder: two of the three pages are functions in `src/App.tsx`, and the Reducer sits in `src/components/`. There is no server: the Mock API runs in the browser, and a booking it accepts is not saved anywhere. The Reducer, the booking form, the navigation bar, the contact dialog and the error screen each have their own tests.
+The layers are roles, and not every one has its own folder: two of the three pages are functions in `src/App.tsx`, and the Reducer sits in `src/components/`. There is no server: the Mock API runs in the browser, and a booking it accepts is not saved anywhere.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -50,8 +50,7 @@ The layers are roles, and not every one has its own folder: two of the three pag
 | --- | --- | --- |
 | Router | `LIBRARY` | [react-router-dom](https://www.npmjs.com/package/react-router-dom) |
 | Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
-| React | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
-| Vite | `TOOL` | [vite](https://www.npmjs.com/package/vite), [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react) |
+| Components | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
 
 </details>
 
@@ -72,7 +71,7 @@ Why not another architecture:
    - e.g. `src/App.tsx` opens the home page at `/`.
 2. **Display.** A *Page* is made of *Components*, which take their look from *Styling* and show *Assets*.
    - e.g. the home page shows `Header`, `Main`, `Testimonials` and `AboutUs`.
-3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks the name, email, date, time and guests.
+3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks each field.
    - e.g. `BookingForm` checks the email when you leave the field.
 4. **Times.** When you pick a date, the component asks the *Reducer*, which gets that day's times from the *Mock API*.
    - e.g. `updateTimes` in `src/components/bookingReducer.ts`.
