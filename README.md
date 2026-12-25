@@ -29,16 +29,14 @@ It follows the included Figma prototype (`wireframe-little-lemon-react.fig`).
 
 ## Architecture
 
-The app follows a layered architecture. The code has five layers:
+The app follows a layered architecture (Presentation, Logic, Data):
 
-- **Navigation** picks which page is shown: the Router opens a page from its address.
-- **Presentation** is what the visitor sees: Pages, the Components they are made of, their Styling and the Local state that Components keep.
-- **Logic** holds the Reducer, which works out the new values after each action.
-  - e.g. it replaces the times on offer when the date changes.
-- **Data** is where the data comes from: the Mock API stands in for a server.
-- **Built-in content** is what ships with the site: the Assets, i.e. its pictures.
+- **Presentation:** UI elements that show the data and handle the user's actions.
+- **Logic:** the rules that work out the result of an action.
+  - e.g. `updateTimes` returns the times on offer for the date the visitor picks.
+- **Data:** provides the data and receives what the user submits.
 
-The layers are roles, and not every one has its own folder: two of the three pages are functions in `src/App.tsx`, and the Reducer sits in `src/components/`. There is no server: the Mock API runs in the browser, and a booking it accepts is not saved anywhere.
+On the diagram, Navigation and Built-in content are two more layers.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -65,28 +63,42 @@ The layers are roles, and not every one has its own folder: two of the three pag
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-Why not another architecture:
-
-- **Redux** shares state between many pages. Here no state is shared between pages: the booking form and the menu each keep their own.
-- **Next.js** renders pages on a server. Here the site is static files on GitHub Pages, so there is no server to render on.
-- **Feature folders** group the code by feature. Here booking is the only feature, so grouping by kind of file is easier to follow.
+- **Redux** sends every change through one shared store. Here components keep their own state, so that store is not needed.
+- **Next.js** renders pages on a server. Here the site is static files, so there is no server to render on.
+- **Feature folders** group the code by feature. Here the site has three pages, so grouping by kind of file is easier to follow.
 
 </details>
 
 ### Workflow
 
-1. **Launch.** The app starts at the *Router*, which opens the page for the address.
-   - e.g. `src/App.tsx` opens the home page at `/`.
-2. **Display.** A *Page* is made of *Components*, which take their look from *Styling* and show *Assets*.
-   - e.g. the home page shows `Header`, `Main`, `Testimonials` and `AboutUs`.
-3. **Action.** While you fill the form, its *Component* keeps what you type in *Local state* and checks each field.
-   - e.g. `BookingForm` checks the email when you leave the field.
-4. **Update.** When a change needs new data, the component sends an action to the *Reducer*, which gets it from the *Mock API*.
-   - e.g. picking a date calls `updateTimes` in `src/components/bookingReducer.ts`, which gets that day's times.
-5. **Submit.** When you submit a valid form, the component sends its data to the Mock API.
-   - e.g. `submitAPI` in `src/api.ts` takes the booking.
-6. **Next page.** The component gives the Router an address, and the flow starts again at step 2.
-   - e.g. `/confirmed`.
+- **Pick a date:** the form sends the new date to the Reducer, which gets that day's times from the Mock API.
+- **Book:** the booking component sends a valid form to the Mock API, then gives the Router the address of the confirmation page.
+  - e.g. `/confirmed`.
+
+### Navigation
+
+- **Unknown address:** the Router opens the home page.
+
+### Presentation
+
+- **Components:** the top bar and the footer are the same on every page.
+  - e.g. the home page is `Header`, `Main`, `Testimonials` and `AboutUs`, between `Nav` and `Footer`.
+- **Styling:** plain CSS files, with no styling library.
+- **Local state:** `useState` holds a component's values while it is shown.
+  - e.g. what the visitor types in the form and the errors it shows, and whether the top bar's menu is open.
+- **Field checks:** the form checks a field when the visitor leaves it, and again on submit.
+  - e.g. `BookingForm` refuses a date in the past.
+
+### Logic
+
+- **Reducer:** when the date is today, it leaves out the times that have passed.
+- **Local dates:** the Reducer reads the picked date in the visitor's time zone, so the times are those of the day picked.
+  - e.g. `parseLocalDate`.
+
+### Data
+
+- **Mock API:** works out the times on offer from the day of the month, and accepts every booking.
+  - e.g. `fetchAPI` and `submitAPI`.
 
 ## Build & run
 
