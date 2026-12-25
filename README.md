@@ -1,13 +1,13 @@
 # Little Lemon (Web)
 
-**An accessible, responsive restaurant booking site built with React, TypeScript and Vite.**
+**Browse the highlights and testimonials, then book a table with a validated reservation form.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-Browse the highlights and testimonials, then book a table with a validated reservation form. Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones, alongside the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions. **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
+Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones, alongside the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions. **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
 
 <p align="center">
   <img src="docs/screenshots/home-desktop.jpg" alt="Home page on desktop: the Little Lemon hero and daily specials" width="88%">
@@ -119,7 +119,11 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 npm test
 ```
 
-React Testing Library + Vitest drive the booking flow (field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking) alongside the shared UI, and axe-core checks the three pages against the WCAG 2.1 A and AA rules. Color contrast, which jsdom cannot measure, was checked separately and meets AA. CI runs them with formatting, linting and type checks on every push.
+- **Booking flow**: field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking.
+- **Accessibility**: every page is checked against the WCAG 2.1 A and AA rules, and the color pairs are checked to meet the AA contrast ratio.
+- **Shared UI**: the nav, the contact dialog, and the error boundary.
+
+These run in CI on each push, with formatting, linting and type checks. A real-browser booking and a phone-width navigation check run separately with `npm run test:e2e`.
 
 ## Deploy
 
