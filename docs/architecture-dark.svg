@@ -50,7 +50,7 @@
   <rect class="bg" x="0" y="0" width="1040" height="1104"/>
   <text class="hl" x="16" y="38">Little Lemon (Web) · layered architecture</text>
   <text class="story" x="16" y="62">The Router opens each page, which is made of Components. They take their look from Styling, show Assets and get their data from the Mock API.</text>
-  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the colour of A's card</text>
+  <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
   <rect class="pill p-kb" x="618.0" y="114.5" width="57.6" height="16" rx="8"/><text class="k kb" x="625.0" y="126" textLength="43.6">FOLDER</text><text class="lg" x="683.6" y="126">a folder of the app's files</text>
