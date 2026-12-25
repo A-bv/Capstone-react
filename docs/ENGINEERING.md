@@ -34,8 +34,9 @@ src/
 ## Accessibility
 
 Keyboard-operable throughout, a focus-trapped contact dialog that restores
-focus on close, ARIA-described form errors, `alt` text on every image, and
-labelled star ratings.
+focus on close, ARIA-described form errors, `alt` text on every image,
+labelled star ratings, and, on each page change, the tab title updates and
+focus moves to the new page's heading.
 
 ## Testing
 
