@@ -20,7 +20,7 @@ Part of the Meta Front-End Developer certification, and one of three Little Lemo
 
 ## Features
 
-- **Book a table**: a reservation form that validates each field and confirms your booking. It's a demo, so the booking is not saved.
+- **Book a table**: a reservation form that checks your details and confirms your booking. It's a demo, so the booking is not saved.
 - **Browse the restaurant**: daily specials and customer reviews on the home page (sample content, not live data).
 - **Works on any screen**: the layout and navigation adapt from phone to desktop.
 - **Get in touch**: a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
@@ -121,7 +121,7 @@ npm test
 
 - **Booking flow**: field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking.
 - **Accessibility**: every page is checked against the WCAG 2.1 A and AA rules, and the color pairs are checked to meet the AA contrast ratio.
-- **Shared UI**: the nav, the contact dialog, and the error boundary.
+- **Shared UI**: the nav, the contact dialog, and the screen shown when a page fails.
 
 These run in CI on each push, with formatting, linting and type checks. A real-browser booking and a phone-width navigation check run separately with `npm run test:e2e`.
 
