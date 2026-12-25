@@ -2,8 +2,9 @@ import { createRef } from 'react';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import axe from 'axe-core';
-import { HomePageScreen, BookingPage } from './App';
-import ConfirmedBooking from './components/ConfirmedBooking';
+import { HomePageScreen } from './HomePageScreen';
+import { BookingPage } from './BookingPage';
+import ConfirmedBooking from './ConfirmedBooking';
 
 // Run only the WCAG 2.0/2.1 A and AA rules. Best-practice rules (such as
 // "all content must be in a landmark") fire on an isolated page fragment and

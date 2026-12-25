@@ -21,9 +21,14 @@ Every push and pull request runs **format → lint → typecheck → test → bu
 
 ```
 src/
-  components/   UI, the booking form, and the times reducer
-  styles/       per-component CSS
-  api.ts        mock reservations API (Meta spec)
+  navigation/   the Router and its routes
+  presentation/
+    pages/        one component per route
+    components/   shared UI and the booking form
+    styles/       per-component CSS
+  logic/        the times reducer
+  data/         mock reservations API (Meta spec)
+  assets/       images
 ```
 
 ## Accessibility

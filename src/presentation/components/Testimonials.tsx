@@ -1,6 +1,6 @@
 import '../styles/testimonials.css';
-import customerImage1 from '../assets/customer1.jpg';
-import customerImage2 from '../assets/customer2.jpg';
+import customerImage1 from '../../assets/customer1.jpg';
+import customerImage2 from '../../assets/customer2.jpg';
 
 interface Testimonial {
     id: number;

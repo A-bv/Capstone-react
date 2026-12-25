@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type Dispatch, type FocusEvent, type FormEvent } from 'react';
 import '../styles/bookingform.css';
-import type { BookingFormData } from '../api';
-import type { TimesAction } from './bookingReducer';
+import type { BookingFormData } from '../../data/api';
+import type { TimesAction } from '../../logic/bookingReducer';
 
 // Local calendar date as YYYY-MM-DD, used to block reservations in the past.
 // Built from local date parts (not toISOString) so it is not shifted by the

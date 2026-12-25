@@ -1,8 +1,8 @@
 import { useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BookingForm from './BookingForm';
-import { initializeTimes, updateTimes } from './bookingReducer';
-import { submitAPI, type BookingFormData } from '../api';
+import { initializeTimes, updateTimes } from '../../logic/bookingReducer';
+import { submitAPI, type BookingFormData } from '../../data/api';
 import '../styles/booking.css';
 
 function Booking() {

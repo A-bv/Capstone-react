@@ -1,5 +1,5 @@
 import { initializeTimes, updateTimes, type TimesAction } from './bookingReducer';
-import { fetchAPI } from '../api';
+import { fetchAPI } from '../data/api';
 
 // Reset to the real clock after any test that pins it with fake timers.
 afterEach(() => {

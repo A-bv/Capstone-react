@@ -1,4 +1,4 @@
-import { fetchAPI } from '../api';
+import { fetchAPI } from '../data/api';
 
 export type TimesAction = { type: 'UPDATE_TIMES'; date: string };
 

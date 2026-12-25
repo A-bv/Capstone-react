@@ -1,6 +1,6 @@
 import '../styles/aboutus.css';
-import restaurantInterior from '../assets/teama.jpg';
-import secondImage from '../assets/teamb.jpg';
+import restaurantInterior from '../../assets/teama.jpg';
+import secondImage from '../../assets/teamb.jpg';
 
 function AboutUs() {
     return (

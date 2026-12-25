@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { Dispatch } from 'react';
 import BookingForm from './BookingForm';
-import type { TimesAction } from './bookingReducer';
-import type { BookingFormData } from '../api';
+import type { TimesAction } from '../../logic/bookingReducer';
+import type { BookingFormData } from '../../data/api';
 
 interface RenderProps {
     dispatch?: Dispatch<TimesAction>;

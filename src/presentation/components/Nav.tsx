@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, type RefObject } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import '../styles/nav.css';
-import logo from '../assets/Logo.svg';
+import logo from '../../assets/Logo.svg';
 import ContactModal from './ContactModal';
 
 interface NavProps {

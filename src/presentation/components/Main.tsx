@@ -1,9 +1,9 @@
 import '../styles/main.css';
-import brochetteImage from '../assets/brochette.jpg';
-import pitaImage from '../assets/pita.jpg';
-import greekImage from '../assets/greek.jpg';
-import humusImage from '../assets/humus.jpg';
-import dessertImage from '../assets/dessert.jpg';
+import brochetteImage from '../../assets/brochette.jpg';
+import pitaImage from '../../assets/pita.jpg';
+import greekImage from '../../assets/greek.jpg';
+import humusImage from '../../assets/humus.jpg';
+import dessertImage from '../../assets/dessert.jpg';
 
 function Main() {
     return (
