@@ -19,7 +19,6 @@ The website of the Meta Front-End Developer capstone, built with React and TypeS
 ## Interface
 
 - **Design:** it follows this [Figma prototype](wireframe-little-lemon-react.fig).
-- **Accessibility (WCAG 2.1 AA):** designed for this standard and checked with automated tests, but not reviewed against each criterion or tried with a screen reader. The site works with a keyboard, the form errors are announced, and the text colors meet the AA contrast ratio. Known limits: the borders of the form fields are too pale, and the animations ignore the reduced motion setting.
 
 ## Architecture
 
@@ -115,6 +114,14 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 - **Real browser:** a booking, and the navigation at phone width. These run separately, not in CI.
 - **CI:** GitHub Actions runs the other tests on every push to `main` and every pull request, with formatting, linting and type checks.
 - **Run:** `npm test`, and `npm run test:e2e` for the real browser.
+
+## Accessibility
+
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+
+- **Works:** the site can be used with a keyboard, form errors are announced, and the text colors and field borders have enough contrast.
+- **To fix:** the animations ignore the reduced motion setting.
+- **Not checked:** a screen reader, and the page zoomed to 200%.
 
 ## Deploy
 
