@@ -9,15 +9,6 @@
 
 Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones, alongside the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions. **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
 
-<p align="center">
-  <img src="docs/screenshots/home-desktop.jpg" alt="Home page on desktop: the Little Lemon hero and daily specials" width="88%">
-</p>
-<p align="center">
-  <img src="docs/screenshots/booking-desktop.jpg" alt="Booking page on desktop: the reservation form" width="43%">
-  <img src="docs/screenshots/home-phone.jpg" alt="Home page on a phone" width="20%">
-  <img src="docs/screenshots/booking-phone.jpg" alt="Booking page on a phone" width="20%">
-</p>
-
 ## Features
 
 - **Book a table**: a reservation form that checks your details and confirms your booking. It's a demo, so the booking is not saved.
