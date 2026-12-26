@@ -87,7 +87,7 @@ On the diagram, Navigation and Built-in content are two more layers.
 - **Local state:** `useState` holds a component's values while it is shown.
   - e.g. what the visitor types in the form and the errors it shows, and whether the top bar's menu is open.
 - **Field checks:** the form checks a field when the visitor leaves it, and again on submit.
-  - e.g. `BookingForm` refuses a date in the past.
+  - e.g. `BookingForm` refuses a date in the past. The occasion is not checked: it always has a value.
 
 ### Logic
 
