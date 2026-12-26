@@ -65,7 +65,7 @@ On the diagram, Navigation and Built-in content are two more layers.
 
 - **Redux** sends every change through one shared store. Here components keep their own state, so that store is not needed.
 - **Next.js** renders pages on a server. Here the site is static files, so there is no server to render on.
-- **Feature folders** group the code by feature. Here the site has three pages, so grouping by kind of file is easier to follow.
+- **Feature folders** group the code by feature. Here the site has three pages, so the code is grouped by layer.
 
 </details>
 
