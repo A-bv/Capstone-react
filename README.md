@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-The website of the Meta Front-End Developer capstone, built with React and TypeScript. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
+The website of the Meta Front-End Developer capstone, built with React and TypeScript. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). The design follows this [Figma prototype](wireframe-little-lemon-react.fig). **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
 
 ## Features
 
@@ -15,10 +15,6 @@ The website of the Meta Front-End Developer capstone, built with React and TypeS
 - **Browse the restaurant:** daily specials and customer reviews on the home page (sample content, not live data).
 - **Works on any screen:** the layout and navigation adapt from phone to desktop.
 - **Get in touch:** a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
-
-## Interface
-
-- **Design:** it follows this [Figma prototype](wireframe-little-lemon-react.fig).
 
 ## Architecture
 
