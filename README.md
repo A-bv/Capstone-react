@@ -42,7 +42,7 @@ On the diagram, Navigation and Built-in content are two more layers.
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their style from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API. Pages also show Assets. There is no server.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their look from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API. Pages also show Assets. There is no server.">
     </picture>
   </a>
   <br>

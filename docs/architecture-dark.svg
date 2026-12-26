@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1104" width="1040" height="1104" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1084" width="1040" height="1084" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon (Web) architecture</title>
   <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses.</desc>
   <style>
@@ -47,9 +47,9 @@
     .link.c1 { stroke: #ff7b72; } .h-c1 { fill: #ff7b72; } .t-c1 { fill: #ff7b72; } .link.c2 { stroke: #b8c34a; } .h-c2 { fill: #b8c34a; } .t-c2 { fill: #b8c34a; } .link.c3 { stroke: #f778ba; } .h-c3 { fill: #f778ba; } .t-c3 { fill: #f778ba; } .link.c4 { stroke: #d29a6a; } .h-c4 { fill: #d29a6a; } .t-c4 { fill: #d29a6a; }
   </style>
   <defs><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
-  <rect class="bg" x="0" y="0" width="1040" height="1104"/>
+  <rect class="bg" x="0" y="0" width="1040" height="1084"/>
   <text class="hl" x="16" y="38">Little Lemon (Web) · layered architecture</text>
-  <text class="story" x="16" y="62">The Router opens each page, which is made of Components. They take their look from Styling, show Assets and get their data from the Mock API.</text>
+  <text class="story" x="16" y="62">The Router opens the Pages, which are made of Components. They take their look from Styling, show Assets and send data to the Mock API.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
@@ -59,7 +59,7 @@
   <rect class="band" x="116" y="184" width="340" height="140" rx="14"/>
   <text class="layer" x="132" y="206">NAVIGATION</text>
   <text class="sub" x="246.0" y="206">picks which page is shown</text>
-  <rect class="band" x="116" y="364" width="340" height="564" rx="14"/>
+  <rect class="band" x="116" y="364" width="340" height="544" rx="14"/>
   <text class="layer" x="132" y="386">PRESENTATION</text>
   <text class="sub" x="266.4" y="386">what the visitor sees</text>
   <rect class="band" x="680" y="184" width="340" height="120" rx="14"/>
@@ -77,73 +77,71 @@
   <rect class="go" x="384" y="226" width="54" height="18" rx="9"/><text class="go-t" x="411" y="238.8" text-anchor="middle" textLength="36">START</text>
   <text class="ds" x="140" y="260">Opens a page when given its address.</text>
   <rect class="pill p-kp" x="140" y="269.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="281" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="281">routing library</text>
-  <rect class="pill p-kb" x="140" y="289.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="301" textLength="36.5">FILES</text><text class="tn" x="198.5" y="301">src/App.tsx</text>
-  <rect class="card" x="124" y="398" width="324" height="96" rx="10" filter="url(#sh)"/>
-  <rect class="h-c3" x="124" y="401" width="4" height="90" rx="2"/>
+  <rect class="pill p-kb" x="140" y="289.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="301" textLength="36.5">FILES</text><text class="tn" x="198.5" y="301">navigation/Name.tsx</text>
+  <rect class="card" x="124" y="398" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <rect class="h-c3" x="124" y="401" width="4" height="70" rx="2"/>
   <text class="nm" x="140" y="420">Pages</text>
   <text class="ds" x="140" y="440">Show content and interact with the visitor.</text>
-  <rect class="pill p-kb" x="140" y="449.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="461" textLength="36.5">FILES</text><text class="tn" x="198.5" y="461">src/App.tsx</text>
-  <rect class="pill p-kb" x="140" y="469.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="481" textLength="36.5">FILES</text><text class="tn" x="198.5" y="481">src/components/Name.tsx</text>
-  <rect class="card" x="124" y="542" width="324" height="128" rx="10" filter="url(#sh)"/>
-  <rect class="h-c4" x="124" y="545" width="4" height="122" rx="2"/>
-  <text class="nm" x="140" y="564">Components</text>
-  <text class="ds" x="140" y="584">Draw each page's pieces and the frame around it.</text>
-  <rect class="pill p-kb" x="140" y="593.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="605" textLength="36.5">FILES</text><text class="tn" x="198.5" y="605">src/components/Name.tsx</text>
-  <rect class="card" x="124" y="718" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <rect class="h-c6" x="124" y="721" width="4" height="70" rx="2"/>
-  <text class="nm" x="140" y="740">Styling</text>
-  <text class="ds" x="140" y="760">Gives components their look.</text>
-  <rect class="pill p-kb" x="140" y="769.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="781" textLength="36.5">FILES</text><text class="tn" x="198.5" y="781">src/styles/name.css</text>
-  <rect class="card" x="124" y="842" width="324" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="140" y="864">Local state</text>
-  <text class="ds" x="140" y="884">Holds values while its component is shown.</text>
-  <rect class="pill p-kp" x="140" y="893.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="905" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="905">React (useState, useReducer)</text>
+  <rect class="pill p-kb" x="140" y="449.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="461" textLength="36.5">FILES</text><text class="tn" x="198.5" y="461">presentation/pages/Name.tsx</text>
+  <rect class="card" x="124" y="522" width="324" height="128" rx="10" filter="url(#sh)"/>
+  <rect class="h-c4" x="124" y="525" width="4" height="122" rx="2"/>
+  <text class="nm" x="140" y="544">Components</text>
+  <text class="ds" x="140" y="564">Draw each page's pieces and the frame around it.</text>
+  <rect class="pill p-kb" x="140" y="573.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="585" textLength="36.5">FILES</text><text class="tn" x="198.5" y="585">presentation/components/Name.tsx</text>
+  <rect class="card" x="124" y="698" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="140" y="720">Styling</text>
+  <text class="ds" x="140" y="740">Gives components their look.</text>
+  <rect class="pill p-kb" x="140" y="749.5" width="50.5" height="16" rx="8"/><text class="k kb" x="147" y="761" textLength="36.5">FILES</text><text class="tn" x="198.5" y="761">presentation/styles/name.css</text>
+  <rect class="card" x="124" y="822" width="324" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="140" y="844">Local state</text>
+  <text class="ds" x="140" y="864">Holds values while its component is shown.</text>
+  <rect class="pill p-kp" x="140" y="873.5" width="64.7" height="16" rx="8"/><text class="k kp" x="147" y="885" textLength="50.7">LIBRARY</text><text class="tn" x="212.7" y="885">React (useState, useReducer)</text>
   <rect class="card" x="688" y="378" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c2" x="688" y="381" width="4" height="70" rx="2"/>
   <text class="nm" x="704" y="400">Reducer</text>
   <text class="ds" x="704" y="420">Works out the new values after each action.</text>
-  <rect class="pill p-kb" x="704" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="441" textLength="36.5">FILES</text><text class="tn" x="762.5" y="441">src/components/nameReducer.ts</text>
+  <rect class="pill p-kb" x="704" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="441" textLength="36.5">FILES</text><text class="tn" x="762.5" y="441">logic/nameReducer.ts</text>
   <rect class="card" x="688" y="538" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="704" y="560">Mock API</text>
   <text class="ds" x="704" y="580">Answers like a server, inside the browser.</text>
-  <rect class="pill p-kb" x="704" y="589.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="601" textLength="36.5">FILES</text><text class="tn" x="762.5" y="601">src/api.ts</text>
+  <rect class="pill p-kb" x="704" y="589.5" width="50.5" height="16" rx="8"/><text class="k kb" x="711" y="601" textLength="36.5">FILES</text><text class="tn" x="762.5" y="601">data/name.ts</text>
   <rect class="card" x="688" y="218" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="704" y="240">Assets</text>
   <text class="ds" x="704" y="260">Hold the pictures of the site.</text>
-  <rect class="pill p-kb" x="704" y="269.5" width="57.6" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="43.6">FOLDER</text><text class="tn" x="769.6" y="281">src/assets/</text>
+  <rect class="pill p-kb" x="704" y="269.5" width="57.6" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="43.6">FOLDER</text><text class="tn" x="769.6" y="281">assets/</text>
   <path class="link c1" d="M399.4,314.0 L399.4,334.0 M399.4,354.0 L399.4,398.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="399.4" cy="314.0" r="3.2"/>
-  <path class="link c4" d="M124.0,580.4 C42.7,580.4 63.0,506.8 63.0,433.2 M63.0,413.2 C63.0,339.6 42.7,266.0 124.0,266.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="580.4" r="3.2"/>
-  <path class="link c3" d="M286.0,494.0 L286.0,508.0 M286.0,528.0 L286.0,542.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="286.0" cy="494.0" r="3.2"/>
-  <path class="link c4" d="M221.2,670.0 L221.2,684.0 M221.2,704.0 L221.2,718.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="221.2" cy="670.0" r="3.2"/>
-  <path class="link c4" d="M124.0,631.6 C55.6,631.6 72.7,688.7 72.7,745.8 M72.7,765.8 C72.7,822.9 55.6,880.0 124.0,880.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="631.6" r="3.2"/>
-  <path class="link c3" d="M448.0,446.0 C496.0,446.0 496.0,400.6 496.0,355.3 M496.0,335.3 C496.0,289.9 496.0,244.6 688.0,244.6" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="448.0" cy="446.0" r="3.2"/>
-  <path class="link c4" d="M448.0,567.6 C556.0,567.6 556.0,498.5 556.0,429.4 M556.0,409.4 C556.0,340.3 556.0,271.2 688.0,271.2" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="567.6" r="3.2"/>
-  <path class="link c4" d="M448.0,606.0 C628.0,606.0 628.0,563.5 628.0,521.0 M628.0,501.0 C628.0,458.5 628.0,416.0 688.0,416.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="606.0" r="3.2"/>
+  <path class="link c4" d="M124.0,560.4 C46.6,560.4 65.9,491.8 65.9,423.2 M65.9,403.2 C65.9,334.6 46.6,266.0 124.0,266.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="560.4" r="3.2"/>
+  <path class="link c3" d="M286.0,474.0 L286.0,488.0 M286.0,508.0 L286.0,522.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="286.0" cy="474.0" r="3.2"/>
+  <path class="link c4" d="M221.2,650.0 L221.2,664.0 M221.2,684.0 L221.2,698.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="221.2" cy="650.0" r="3.2"/>
+  <path class="link c4" d="M124.0,611.6 C55.6,611.6 72.7,668.7 72.7,725.8 M72.7,745.8 C72.7,802.9 55.6,860.0 124.0,860.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="611.6" r="3.2"/>
+  <path class="link c3" d="M448.0,436.0 C496.0,436.0 496.0,393.1 496.0,350.3 M496.0,330.3 C496.0,287.4 496.0,244.6 688.0,244.6" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="448.0" cy="436.0" r="3.2"/>
+  <path class="link c4" d="M448.0,547.6 C556.0,547.6 556.0,483.5 556.0,419.4 M556.0,399.4 C556.0,335.3 556.0,271.2 688.0,271.2" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="547.6" r="3.2"/>
+  <path class="link c4" d="M448.0,586.0 C628.0,586.0 628.0,548.5 628.0,511.0 M628.0,491.0 C628.0,453.5 628.0,416.0 688.0,416.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="586.0" r="3.2"/>
   <path class="link c2" d="M963.4,454.0 L963.4,474.0 M963.4,494.0 L963.4,538.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="963.4" cy="454.0" r="3.2"/>
-  <path class="link c4" d="M448.0,644.4 C477.3,644.4 477.3,625.1 506.7,625.1 M573.7,625.1 C630.8,625.1 630.8,576.0 688.0,576.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="644.4" r="3.2"/>
+  <path class="link c4" d="M448.0,624.4 C484.0,624.4 484.0,606.0 520.0,606.0 M587.0,606.0 C637.5,606.0 637.5,576.0 688.0,576.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="624.4" r="3.2"/>
   <text class="lbl t-c1" x="399.4" y="347.6" text-anchor="middle">opens</text>
-  <rect class="lbl-bg" x="16.0" y="413.2" width="94.0" height="20.0"/><text class="lbl t-c4" x="63.0" y="426.8" text-anchor="middle">give an address</text>
-  <text class="lbl t-c3" x="286.0" y="521.6" text-anchor="middle">are made of</text>
-  <text class="lbl t-c4" x="221.2" y="697.6" text-anchor="middle">style</text>
-  <rect class="lbl-bg" x="36.2" y="745.8" width="73.0" height="20.0"/><text class="lbl t-c4" x="72.7" y="759.4" text-anchor="middle">keep values</text>
-  <rect class="lbl-bg" x="479.0" y="335.3" width="34.0" height="20.0"/><text class="lbl t-c3" x="496.0" y="348.9" text-anchor="middle">show</text>
-  <rect class="lbl-bg" x="539.0" y="409.4" width="34.0" height="20.0"/><text class="lbl t-c4" x="556.0" y="423.0" text-anchor="middle">show</text>
-  <rect class="lbl-bg" x="588.5" y="501.0" width="79.0" height="20.0"/><text class="lbl t-c4" x="628.0" y="514.6" text-anchor="middle">send actions</text>
+  <rect class="lbl-bg" x="18.9" y="403.2" width="94.0" height="20.0"/><text class="lbl t-c4" x="65.9" y="416.8" text-anchor="middle">give an address</text>
+  <text class="lbl t-c3" x="286.0" y="501.6" text-anchor="middle">are made of</text>
+  <text class="lbl t-c4" x="221.2" y="677.6" text-anchor="middle">take their look</text>
+  <rect class="lbl-bg" x="36.2" y="725.8" width="73.0" height="20.0"/><text class="lbl t-c4" x="72.7" y="739.4" text-anchor="middle">keep values</text>
+  <rect class="lbl-bg" x="479.0" y="330.3" width="34.0" height="20.0"/><text class="lbl t-c3" x="496.0" y="343.9" text-anchor="middle">show</text>
+  <rect class="lbl-bg" x="539.0" y="399.4" width="34.0" height="20.0"/><text class="lbl t-c4" x="556.0" y="413.0" text-anchor="middle">show</text>
+  <rect class="lbl-bg" x="588.5" y="491.0" width="79.0" height="20.0"/><text class="lbl t-c4" x="628.0" y="504.6" text-anchor="middle">send actions</text>
   <text class="lbl t-c2" x="963.4" y="487.6" text-anchor="middle">gets data</text>
-  <rect class="lbl-bg" x="506.7" y="616.1" width="67.0" height="18"/><text class="lbl t-c4" x="540.2" y="628.7" text-anchor="middle">send data</text>
-  <rect class="band" x="16" y="968" width="1008" height="120" rx="14"/>
-  <text class="layer" x="32" y="990">PLATFORM</text>
-  <text class="sub" x="125.6" y="990">what everything above is written in and runs on</text>
-  <rect class="card" x="24.0" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="40.0" y="1024">Language</text>
-  <text class="ds" x="40.0" y="1044">All the app's code is TypeScript.</text>
-  <rect class="pill p-ko" x="40.0" y="1053.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1065" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1065">TypeScript</text>
-  <rect class="card" x="358.7" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="374.7" y="1024">React</text>
-  <text class="ds" x="374.7" y="1044">Draws the pages in the browser.</text>
-  <rect class="pill p-kp" x="374.7" y="1053.5" width="64.7" height="16" rx="8"/><text class="k kp" x="381.7" y="1065" textLength="50.7">LIBRARY</text><text class="tn" x="447.4" y="1065">React</text>
-  <rect class="card" x="693.3" y="1002" width="322.7" height="76" rx="10" filter="url(#sh)"/>
-  <text class="nm" x="709.3" y="1024">Vite</text>
-  <text class="ds" x="709.3" y="1044">Builds and serves the site.</text>
-  <rect class="pill p-kg" x="709.3" y="1053.5" width="43.4" height="16" rx="8"/><text class="k kg" x="716.3" y="1065" textLength="29.4">TOOL</text><text class="tn" x="760.7" y="1065">Vite</text>
+  <rect class="lbl-bg" x="520.0" y="597.0" width="67.0" height="18"/><text class="lbl t-c4" x="553.5" y="609.6" text-anchor="middle">send data</text>
+  <rect class="band" x="16" y="948" width="1008" height="120" rx="14"/>
+  <text class="layer" x="32" y="970">PLATFORM</text>
+  <text class="sub" x="125.6" y="970">what everything above is written in and runs on</text>
+  <rect class="card" x="24.0" y="982" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="40.0" y="1004">Language</text>
+  <text class="ds" x="40.0" y="1024">All the app's code is TypeScript.</text>
+  <rect class="pill p-ko" x="40.0" y="1033.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1045" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1045">TypeScript</text>
+  <rect class="card" x="358.7" y="982" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="374.7" y="1004">React</text>
+  <text class="ds" x="374.7" y="1024">Draws the pages in the browser.</text>
+  <rect class="pill p-kp" x="374.7" y="1033.5" width="64.7" height="16" rx="8"/><text class="k kp" x="381.7" y="1045" textLength="50.7">LIBRARY</text><text class="tn" x="447.4" y="1045">React</text>
+  <rect class="card" x="693.3" y="982" width="322.7" height="76" rx="10" filter="url(#sh)"/>
+  <text class="nm" x="709.3" y="1004">Vite</text>
+  <text class="ds" x="709.3" y="1024">Builds and serves the site.</text>
+  <rect class="pill p-kg" x="709.3" y="1033.5" width="43.4" height="16" rx="8"/><text class="k kg" x="716.3" y="1045" textLength="29.4">TOOL</text><text class="tn" x="760.7" y="1045">Vite</text>
 </svg>
