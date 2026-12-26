@@ -23,7 +23,9 @@
 .booking-form select {
     width: 100%;
     padding: 8px;
-    border: 1px solid #ccc;
+    /* Grey border: meets WCAG AA non-text contrast (3:1+) on both the card and
+       the white field. Keep in step with bookingform.css in contrast.test.ts. */
+    border: 1px solid #767676;
     border-radius: 4px;
     box-sizing: border-box;
 }
@@ -33,7 +35,7 @@
 .booking-form input[type='time'] {
     width: 100%; /* Ensure they take full width of the parent container */
     padding: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid #767676;
     border-radius: 4px;
     background-color: #fff;
     box-sizing: border-box;
@@ -55,7 +57,7 @@
 .booking-form select {
     width: 100%; /* Ensure full width */
     padding: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid #767676;
     border-radius: 4px;
     background-color: #fff;
     font-size: 1em;
@@ -100,7 +102,7 @@
 .form-group select {
     width: 100%;
     padding: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid #767676;
     border-radius: 4px;
     box-sizing: border-box;
 }

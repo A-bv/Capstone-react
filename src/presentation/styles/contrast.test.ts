@@ -31,3 +31,17 @@ describe('colour contrast', () => {
         expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
     });
 });
+
+// Non-text contrast (WCAG 2.1 AA, 1.4.11): input and select borders must reach
+// 3:1 against both the field's own background and the form card they sit on.
+// Keep in step with the border colour in bookingform.css.
+const borderPairs: [string, string, string][] = [
+    ['field border on the form card', '#767676', '#f9f9f9'], // bookingform.css
+    ['field border on the white field', '#767676', '#ffffff'], // bookingform.css
+];
+
+describe('non-text contrast (borders)', () => {
+    it.each(borderPairs)('%s reaches WCAG AA (3:1)', (_label, border, background) => {
+        expect(contrast(border, background)).toBeGreaterThanOrEqual(3);
+    });
+});

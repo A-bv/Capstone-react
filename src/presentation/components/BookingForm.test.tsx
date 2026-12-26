@@ -31,6 +31,12 @@ describe('BookingForm Component', () => {
         expect(screen.getByLabelText(/number of guests/i)).toBeInTheDocument();
     });
 
+    test('name and email carry autocomplete hints', () => {
+        renderForm();
+        expect(screen.getByLabelText(/name/i)).toHaveAttribute('autocomplete', 'name');
+        expect(screen.getByLabelText(/email/i)).toHaveAttribute('autocomplete', 'email');
+    });
+
     test('displays validation messages', () => {
         renderForm();
         fireEvent.blur(screen.getByLabelText(/name/i));

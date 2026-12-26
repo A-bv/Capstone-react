@@ -24,6 +24,7 @@ interface InputFieldProps {
     required?: boolean;
     min?: string | number;
     max?: string | number;
+    autoComplete?: string;
     error?: string;
 }
 
@@ -38,6 +39,7 @@ const InputField = ({
     required,
     min,
     max,
+    autoComplete,
     error,
 }: InputFieldProps) => (
     <div className="form-group">
@@ -46,6 +48,7 @@ const InputField = ({
             type={type}
             id={id}
             name={name}
+            autoComplete={autoComplete}
             value={value}
             onChange={onChange}
             onBlur={onBlur}
@@ -266,6 +269,7 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     id="name"
                     name="name"
                     type="text"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -278,6 +282,7 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
