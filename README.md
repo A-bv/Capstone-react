@@ -19,6 +19,7 @@ The website of the Meta Front-End Developer capstone, built with React and TypeS
 ## Interface
 
 - **Design:** it follows this [Figma prototype](wireframe-little-lemon-react.fig).
+- **Accessibility (WCAG 2.1 AA):** designed for this standard and checked with automated tests, but not reviewed against each criterion or tried with a screen reader. The site works with a keyboard, the form errors are announced, and the text colors meet the AA contrast ratio. Known limits: the borders of the form fields are too pale, and the animations ignore the reduced motion setting.
 
 ## Architecture
 
