@@ -1,22 +1,24 @@
 # Little Lemon (Web)
 
-**Browse the highlights and testimonials, then book a table with a validated reservation form.**
+**Browse a Mediterranean restaurant's specials and reviews, then book a table.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-Part of the Meta Front-End Developer certification, and one of three Little Lemon capstones, alongside the [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native) versions. **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
+The website of the Meta Front-End Developer capstone, built with React and TypeScript. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
 
 ## Features
 
-- **Book a table**: a reservation form that checks your details and confirms your booking. It's a demo, so the booking is not saved.
-- **Browse the restaurant**: daily specials and customer reviews on the home page (sample content, not live data).
-- **Works on any screen**: the layout and navigation adapt from phone to desktop.
-- **Get in touch**: a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
+- **Book a table:** a reservation form that checks your details and confirms your booking. It's a demo, so the booking is not saved.
+- **Browse the restaurant:** daily specials and customer reviews on the home page (sample content, not live data).
+- **Works on any screen:** the layout and navigation adapt from phone to desktop.
+- **Get in touch:** a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
 
-It follows the included Figma prototype (`wireframe-little-lemon-react.fig`).
+## Interface
+
+- **Design:** it follows this [Figma prototype](wireframe-little-lemon-react.fig).
 
 ## Architecture
 
@@ -106,15 +108,12 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 ## Tests
 
-```bash
-npm test
-```
-
-- **Booking flow**: field validation, the date-driven time list, and the guard that keeps the confirmation page behind a real booking.
-- **Accessibility**: every page is checked against the WCAG 2.1 A and AA rules, and the color pairs are checked to meet the AA contrast ratio.
-- **Shared UI**: the nav, the contact dialog, and the screen shown when a page fails.
-
-These run in CI on each push, with formatting, linting and type checks. A real-browser booking and a phone-width navigation check run separately with `npm run test:e2e`.
+- **Booking flow:** the checks on the form, the times offered for a date, and the confirmation page, which opens only after a booking.
+- **Accessibility:** every page is checked against the WCAG 2.1 A and AA rules, and the color pairs against the AA contrast ratio.
+- **Shared UI:** the top bar, the contact dialog, and the screen shown when a page fails.
+- **Real browser:** a booking, and the navigation at phone width. These run separately, not in CI.
+- **CI:** GitHub Actions runs the other tests on every push to `main` and every pull request, with formatting, linting and type checks.
+- **Run:** `npm test`, and `npm run test:e2e` for the real browser.
 
 ## Deploy
 
