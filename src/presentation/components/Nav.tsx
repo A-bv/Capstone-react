@@ -13,12 +13,20 @@ function Nav({ aboutUsRef }: NavProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     // A plain flag, not state: flipping it should not trigger a re-render.
     const pendingScroll = useRef(false);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    // Where focus returns when the contact dialog closes.
+    const returnFocusRef = useRef<HTMLElement | null>(null);
     const navigate = useNavigate();
     const location = useLocation();
 
     const closeMenu = () => setIsMenuOpen(false);
 
     const handleContactClick = () => {
+        // On a narrow screen the Contact button lives in the menu, which we
+        // close here; that hides it, so send focus back to the menu toggle (it
+        // stays visible) when the dialog closes. On a wide screen the button
+        // stays put, so let the dialog restore focus to it.
+        returnFocusRef.current = isMenuOpen ? toggleRef.current : null;
         setShowModal(true);
         closeMenu();
     };
@@ -28,6 +36,8 @@ function Nav({ aboutUsRef }: NavProps) {
         const reduceMotion =
             window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
         aboutUsRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        // Move focus to the section so a screen reader follows the jump.
+        aboutUsRef.current?.focus({ preventScroll: true });
     }, [aboutUsRef]);
 
     // Scroll once we have actually landed on the home page (after navigation).
@@ -61,6 +71,7 @@ function Nav({ aboutUsRef }: NavProps) {
             <img src={logo} alt="Little Lemon" className="nav-logo" />
             {/* Toggle button for mobile view */}
             <button
+                ref={toggleRef}
                 className="menu-toggle"
                 onClick={toggleMenu}
                 aria-label="Toggle menu"
@@ -92,7 +103,7 @@ function Nav({ aboutUsRef }: NavProps) {
                     </button>
                 </li>
             </ul>
-            {showModal && <ContactModal onClose={closeModal} />}
+            {showModal && <ContactModal onClose={closeModal} returnFocusRef={returnFocusRef} />}
         </nav>
     );
 }

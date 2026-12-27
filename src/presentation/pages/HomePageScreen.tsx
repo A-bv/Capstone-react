@@ -21,7 +21,9 @@ export function HomePageScreen({ aboutUsRef }: HomePageScreenProps) {
             />
             <Main />
             <Testimonials />
-            <div ref={aboutUsRef}>
+            {/* tabIndex -1: not in the tab order, but can take focus when the
+                "About" nav button jumps here, so a screen reader follows. */}
+            <div ref={aboutUsRef} tabIndex={-1}>
                 <AboutUs />
             </div>
         </>

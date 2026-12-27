@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Nav from './Nav';
 
 const renderNav = () =>
@@ -41,5 +42,44 @@ describe('Nav', () => {
 
         fireEvent.click(screen.getByRole('button', { name: /close/i }));
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    test('returns focus to the menu toggle after closing contact on a narrow screen', async () => {
+        const user = userEvent.setup();
+        renderNav();
+        const toggle = screen.getByRole('button', { name: /toggle menu/i });
+
+        await user.click(toggle); // open the mobile menu
+        await user.click(screen.getByRole('button', { name: /contact/i }));
+        await user.click(screen.getByRole('button', { name: /close/i }));
+
+        // The Contact button is hidden with the menu, so focus goes to the toggle.
+        expect(toggle).toHaveFocus();
+    });
+
+    test('returns focus to the Contact button when it stays visible', async () => {
+        const user = userEvent.setup();
+        renderNav();
+        const contact = screen.getByRole('button', { name: /contact/i });
+
+        await user.click(contact); // menu never opened, so the button stays put
+        await user.click(screen.getByRole('button', { name: /close/i }));
+
+        expect(contact).toHaveFocus();
+    });
+
+    test('moves focus to the About section when About is clicked on the home page', async () => {
+        const user = userEvent.setup();
+        const aboutUsRef = createRef<HTMLDivElement>();
+        render(
+            <MemoryRouter initialEntries={['/']}>
+                <div ref={aboutUsRef} tabIndex={-1} data-testid="about-wrapper" />
+                <Nav aboutUsRef={aboutUsRef} />
+            </MemoryRouter>,
+        );
+
+        await user.click(screen.getByRole('button', { name: /about/i }));
+
+        expect(aboutUsRef.current).toHaveFocus();
     });
 });

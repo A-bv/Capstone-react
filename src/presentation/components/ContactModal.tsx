@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import '../styles/contactmodal.css';
 
 interface ContactModalProps {
     onClose: () => void;
+    // Where focus should land when the dialog closes. Used when the element that
+    // opened the dialog is hidden afterwards (e.g. a collapsed mobile menu).
+    returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
-function ContactModal({ onClose }: ContactModalProps) {
+function ContactModal({ onClose, returnFocusRef }: ContactModalProps) {
     const modalRef = useRef<HTMLDivElement>(null);
     const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -16,6 +19,10 @@ function ContactModal({ onClose }: ContactModalProps) {
 
         // Remember what had focus so we can restore it when the dialog closes.
         const previouslyFocused = document.activeElement;
+        // Capture the caller's return target now (Nav sets it before the dialog
+        // opens). Reading returnFocusRef.current in the cleanup would trip
+        // react-hooks/exhaustive-deps; the value never changes while open.
+        const returnTarget = returnFocusRef?.current ?? null;
 
         const focusableSelector =
             'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -57,10 +64,14 @@ function ContactModal({ onClose }: ContactModalProps) {
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
             overlay.removeEventListener('click', handleOverlayClick);
-            // Return focus to whatever opened the dialog.
-            if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+            // Return focus to the caller's chosen element, or to whatever opened
+            // the dialog when none is given.
+            const target =
+                returnTarget ??
+                (previouslyFocused instanceof HTMLElement ? previouslyFocused : null);
+            target?.focus();
         };
-    }, [onClose]);
+    }, [onClose, returnFocusRef]);
 
     return (
         <div className="modal-overlay" ref={overlayRef}>
