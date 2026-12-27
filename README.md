@@ -113,11 +113,11 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, five still open.
 
-- **Works:** the site can be used with a keyboard, form errors are announced, and the text colors and field borders have enough contrast.
-- **To fix:** the animations ignore the reduced motion setting.
-- **Not checked:** a screen reader, and the page zoomed to 200%.
+- **Works:** keyboard use, text contrast, 200% zoom, narrow screens and reduced motion.
+- **To fix:** pale rating stars, unclear instructions and errors in the booking form, no announcement when a date has no times, and keyboard focus lost after closing the contact window on a narrow screen.
+- **Not checked:** listening with a screen reader.
 
 ## Deploy
 
