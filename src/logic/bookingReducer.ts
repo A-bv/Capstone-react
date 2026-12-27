@@ -40,12 +40,6 @@ export const availableTimesFor = (iso: string): string[] => {
     return upcomingTimes(fetchAPI(date), date);
 };
 
-// Today's available times, used as the reducer's initial state.
-export const initializeTimes = (): string[] => {
-    const today = new Date();
-    return upcomingTimes(fetchAPI(today), today);
-};
-
 // Pure reducer: it just stores the times the page computed and passed in.
 export const updateTimes = (state: string[], action: TimesAction): string[] => {
     switch (action.type) {

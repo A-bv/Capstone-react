@@ -1,12 +1,15 @@
 import { useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BookingForm from './BookingForm';
-import { initializeTimes, updateTimes } from '../../logic/bookingReducer';
+import { updateTimes } from '../../logic/bookingReducer';
 import { submitAPI, type BookingFormData } from '../../data/api';
 import '../styles/booking.css';
 
 function Booking() {
-    const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
+    // Start with no times: the form asks the guest to choose a date first, then
+    // fills the times for that date. Starting with today's times would show
+    // slots before a date is picked and hide the "Choose a date" prompt.
+    const [availableTimes, dispatch] = useReducer(updateTimes, []);
     const navigate = useNavigate();
 
     const submitForm = (formData: BookingFormData): boolean => {

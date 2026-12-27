@@ -51,4 +51,16 @@ describe('Booking', () => {
         ).not.toBeInTheDocument();
         expect(screen.getByText(/enter your name/i)).toBeInTheDocument();
     });
+
+    test('offers no times until a date is chosen', () => {
+        renderBooking();
+
+        // The time field asks for a date and is disabled, with no slots yet.
+        const timeField = screen.getByLabelText(/choose time/i);
+        expect(timeField).toBeDisabled();
+        expect(
+            screen.getByRole('option', { name: /choose a date to see times/i }),
+        ).toBeInTheDocument();
+        expect(screen.queryByRole('option', { name: '17:00' })).not.toBeInTheDocument();
+    });
 });

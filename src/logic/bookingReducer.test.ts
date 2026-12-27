@@ -1,9 +1,4 @@
-import {
-    availableTimesFor,
-    initializeTimes,
-    updateTimes,
-    type TimesAction,
-} from './bookingReducer';
+import { availableTimesFor, updateTimes, type TimesAction } from './bookingReducer';
 import { fetchAPI } from '../data/api';
 
 // Reset to the real clock after any test that pins it with fake timers.
@@ -22,15 +17,6 @@ describe('Booking times reducer', () => {
         // Deliberately out-of-contract action to exercise the default branch.
         const unknownAction = { type: 'UNKNOWN' } as unknown as TimesAction;
         expect(updateTimes(state, unknownAction)).toBe(state);
-    });
-
-    test('initializeTimes returns a non-empty list of available times', () => {
-        // Pin the clock to the morning so today's evening slots are all upcoming.
-        vi.useFakeTimers();
-        vi.setSystemTime(new Date(2026, 11, 24, 9, 0));
-        const times = initializeTimes();
-        expect(Array.isArray(times)).toBe(true);
-        expect(times.length).toBeGreaterThan(0);
     });
 });
 
