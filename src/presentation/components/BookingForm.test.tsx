@@ -112,11 +112,21 @@ describe('BookingForm Component', () => {
         expect(container.querySelector('.booking-form')).toHaveAttribute('novalidate');
     });
 
-    test('accepts names with spaces, accents and apostrophes', () => {
+    test('accepts real names across scripts, with marks, periods and apostrophes', () => {
         renderForm();
         const nameInput = screen.getByLabelText(/name/i);
 
-        for (const name of ['John Smith', 'José', "O'Brien", 'Anne-Marie']) {
+        const names = [
+            'John Smith',
+            'José', // precomposed é
+            'Jose\u0301', // decomposed: e + a combining acute accent
+            "O'Brien",
+            'Anne-Marie',
+            'St. John',
+            'John Smith Jr.',
+            'प्रिया', // Devanagari, ends in a vowel sign (a combining mark)
+        ];
+        for (const name of names) {
             fireEvent.change(nameInput, { target: { value: name } });
             fireEvent.blur(nameInput);
             expect(screen.queryByText(/enter your name/i)).not.toBeInTheDocument();

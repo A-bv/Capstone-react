@@ -194,10 +194,13 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     const validateField = (name: string, value: string | number): string => {
         switch (name) {
             case 'name': {
-                // Letters of any script plus spaces, apostrophes and hyphens;
-                // starts and ends with a letter, so at least two characters.
-                // Accepts "John Smith", "José", "O'Brien", "Anne-Marie".
-                const namePattern = /^\p{L}[\p{L}\p{M} '\u2019-]*\p{L}$/u;
+                // Letters of any script, plus combining marks (accents and Indic
+                // vowel signs), spaces, apostrophes, hyphens and periods. Starts
+                // with a letter and is at least two characters, but may end in a
+                // mark or period, so "John Smith", "José" (even when the accent is
+                // a separate character), "O'Brien", "Anne-Marie", "St. John",
+                // "John Smith Jr." and "प्रिया" are all accepted.
+                const namePattern = /^\p{L}[\p{L}\p{M}.'\u2019 -]*[\p{L}\p{M}.]$/u;
                 return namePattern.test(String(value).trim())
                     ? ''
                     : 'Enter your name using letters, for example Jane Doe.';
