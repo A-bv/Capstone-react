@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type Dispatch, type FocusEvent, type FormEvent } from 'react';
 import '../styles/bookingform.css';
 import type { BookingFormData } from '../../data/api';
-import type { TimesAction } from '../../logic/bookingReducer';
+import { availableTimesFor, type TimesAction } from '../../logic/bookingReducer';
 
 // Local calendar date as YYYY-MM-DD, used to block reservations in the past.
 // Built from local date parts (not toISOString) so it is not shifted by the
@@ -244,9 +244,10 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
 
-        // Refresh available times when the date changes
+        // Refresh available times when the date changes: the page fetches the
+        // times here and hands them to the reducer, which only stores them.
         if (name === 'date') {
-            dispatch({ type: 'UPDATE_TIMES', date: value });
+            dispatch({ type: 'UPDATE_TIMES', times: value ? availableTimesFor(value) : [] });
         }
 
         // Keep the raw text, so clearing a field (e.g. guests) leaves it empty.

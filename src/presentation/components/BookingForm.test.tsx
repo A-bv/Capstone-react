@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { Dispatch } from 'react';
 import BookingForm from './BookingForm';
-import type { TimesAction } from '../../logic/bookingReducer';
+import { availableTimesFor, type TimesAction } from '../../logic/bookingReducer';
 import type { BookingFormData } from '../../data/api';
 
 interface RenderProps {
@@ -256,13 +256,18 @@ describe('BookingForm Component', () => {
         expect(screen.getByText(/date cannot be in the past/i)).toBeInTheDocument();
     });
 
-    test('dispatches UPDATE_TIMES when the date changes', () => {
+    test('computes the times for the chosen date and dispatches them', () => {
         const dispatch = vi.fn();
         renderForm({ dispatch });
 
         fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: FUTURE_DATE } });
 
-        expect(dispatch).toHaveBeenCalledWith({ type: 'UPDATE_TIMES', date: FUTURE_DATE });
+        // The page computes the times and hands them to the reducer, which only
+        // stores them — the action carries the times, not the raw date.
+        expect(dispatch).toHaveBeenCalledWith({
+            type: 'UPDATE_TIMES',
+            times: availableTimesFor(FUTURE_DATE),
+        });
     });
 
     test('falls back to the first slot when the chosen time is no longer offered', () => {

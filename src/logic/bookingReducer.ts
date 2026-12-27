@@ -1,6 +1,6 @@
 import { fetchAPI } from '../data/api';
 
-export type TimesAction = { type: 'UPDATE_TIMES'; date: string };
+export type TimesAction = { type: 'UPDATE_TIMES'; times: string[] };
 
 // Parse a YYYY-MM-DD string as a local calendar date (local midnight).
 // new Date('YYYY-MM-DD') parses as UTC, which lands on the previous day west
@@ -31,19 +31,26 @@ const upcomingTimes = (times: string[], date: Date): string[] => {
     });
 };
 
-// Available times for today, used as the reducer's initial state.
+// Available times for a chosen date (YYYY-MM-DD): the API's slots for that day,
+// minus any already past when the date is today. This reads the API and the
+// clock, so it lives outside the reducer — the booking page calls it and
+// dispatches the result, keeping the reducer a plain, pure function.
+export const availableTimesFor = (iso: string): string[] => {
+    const date = parseLocalDate(iso);
+    return upcomingTimes(fetchAPI(date), date);
+};
+
+// Today's available times, used as the reducer's initial state.
 export const initializeTimes = (): string[] => {
     const today = new Date();
     return upcomingTimes(fetchAPI(today), today);
 };
 
-// Recompute available times whenever the selected date changes.
+// Pure reducer: it just stores the times the page computed and passed in.
 export const updateTimes = (state: string[], action: TimesAction): string[] => {
     switch (action.type) {
-        case 'UPDATE_TIMES': {
-            const date = parseLocalDate(action.date);
-            return upcomingTimes(fetchAPI(date), date);
-        }
+        case 'UPDATE_TIMES':
+            return action.times;
         default:
             return state;
     }
