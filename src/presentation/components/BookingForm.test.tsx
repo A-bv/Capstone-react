@@ -37,14 +37,24 @@ describe('BookingForm Component', () => {
         expect(screen.getByLabelText(/email/i)).toHaveAttribute('autocomplete', 'email');
     });
 
+    test('states that fields are required and the guests range', () => {
+        renderForm();
+        expect(screen.getByText(/all fields are required/i)).toBeInTheDocument();
+        expect(screen.getByText(/between 1 and 10/i)).toBeInTheDocument();
+        // The range is tied to the field, so it is read out with it.
+        expect(screen.getByLabelText(/number of guests/i)).toHaveAccessibleDescription(
+            /between 1 and 10/i,
+        );
+    });
+
     test('displays validation messages', () => {
         renderForm();
         fireEvent.blur(screen.getByLabelText(/name/i));
         fireEvent.blur(screen.getByLabelText(/email/i));
         fireEvent.blur(screen.getByLabelText(/choose date/i));
 
-        expect(screen.queryByText(/name is invalid/i)).toBeInTheDocument();
-        expect(screen.queryByText(/email is invalid/i)).toBeInTheDocument();
+        expect(screen.queryByText(/enter your name/i)).toBeInTheDocument();
+        expect(screen.queryByText(/enter an email/i)).toBeInTheDocument();
         expect(screen.queryByText(/date is required/i)).toBeInTheDocument();
     });
 
@@ -91,7 +101,7 @@ describe('BookingForm Component', () => {
         for (const name of ['John Smith', 'José', "O'Brien", 'Anne-Marie']) {
             fireEvent.change(nameInput, { target: { value: name } });
             fireEvent.blur(nameInput);
-            expect(screen.queryByText(/name is invalid/i)).not.toBeInTheDocument();
+            expect(screen.queryByText(/enter your name/i)).not.toBeInTheDocument();
         }
     });
 
@@ -102,7 +112,7 @@ describe('BookingForm Component', () => {
         fireEvent.change(nameInput, { target: { value: 'J' } });
         fireEvent.blur(nameInput);
 
-        expect(screen.queryByText(/name is invalid/i)).toBeInTheDocument();
+        expect(screen.queryByText(/enter your name/i)).toBeInTheDocument();
     });
 
     test('rejects an email with trailing text (anchored pattern)', () => {
@@ -112,7 +122,7 @@ describe('BookingForm Component', () => {
         fireEvent.change(emailInput, { target: { value: 'john@example.com hello' } });
         fireEvent.blur(emailInput);
 
-        expect(screen.getByText(/email is invalid/i)).toBeInTheDocument();
+        expect(screen.getByText(/enter an email/i)).toBeInTheDocument();
     });
 
     test('fills out the form correctly', () => {
@@ -205,8 +215,8 @@ describe('BookingForm Component', () => {
         fireEvent.submit(container.querySelector('.booking-form')!);
 
         expect(submitForm).not.toHaveBeenCalled();
-        expect(screen.getByText(/name is invalid/i)).toBeInTheDocument();
-        expect(screen.getByText(/email is invalid/i)).toBeInTheDocument();
+        expect(screen.getByText(/enter your name/i)).toBeInTheDocument();
+        expect(screen.getByText(/enter an email/i)).toBeInTheDocument();
         expect(screen.getByText(/date is required/i)).toBeInTheDocument();
     });
 

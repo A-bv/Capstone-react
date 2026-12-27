@@ -49,6 +49,6 @@ describe('Booking', () => {
         expect(
             screen.queryByRole('heading', { name: /booking confirmed/i }),
         ).not.toBeInTheDocument();
-        expect(screen.getByText(/name is invalid/i)).toBeInTheDocument();
+        expect(screen.getByText(/enter your name/i)).toBeInTheDocument();
     });
 });

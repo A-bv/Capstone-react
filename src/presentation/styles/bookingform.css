@@ -89,6 +89,22 @@
     margin-top: 0.25em;
 }
 
+/* Tells people, before any error, that every field must be filled in. */
+.form-note {
+    color: #595959; /* dark grey: meets WCAG AA (6.9:1) on the form card */
+    font-size: 0.875em;
+    margin: 0 0 0.5rem;
+}
+
+/* Per-field guidance, e.g. the allowed range of guests. */
+.field-hint {
+    display: block;
+    color: #595959; /* dark grey: meets WCAG AA (6.9:1) on the form card */
+    font-size: 0.875em;
+    font-weight: normal;
+    margin-bottom: 0.5rem;
+}
+
 .form-group {
     margin-bottom: 1rem;
 }

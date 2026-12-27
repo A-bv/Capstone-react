@@ -25,6 +25,7 @@ interface InputFieldProps {
     min?: string | number;
     max?: string | number;
     autoComplete?: string;
+    hint?: string;
     error?: string;
 }
 
@@ -40,31 +41,42 @@ const InputField = ({
     min,
     max,
     autoComplete,
+    hint,
     error,
-}: InputFieldProps) => (
-    <div className="form-group">
-        <label htmlFor={id}>{label}:</label>
-        <input
-            type={type}
-            id={id}
-            name={name}
-            autoComplete={autoComplete}
-            value={value}
-            onChange={onChange}
-            onBlur={onBlur}
-            required={required}
-            min={min}
-            max={max}
-            aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={error ? `${id}-error` : undefined}
-        />
-        {error && (
-            <p id={`${id}-error`} className="error-message" role="alert">
-                {error}
-            </p>
-        )}
-    </div>
-);
+}: InputFieldProps) => {
+    const describedBy =
+        [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(' ') ||
+        undefined;
+    return (
+        <div className="form-group">
+            <label htmlFor={id}>{label}:</label>
+            {hint && (
+                <span id={`${id}-hint`} className="field-hint">
+                    {hint}
+                </span>
+            )}
+            <input
+                type={type}
+                id={id}
+                name={name}
+                autoComplete={autoComplete}
+                value={value}
+                onChange={onChange}
+                onBlur={onBlur}
+                required={required}
+                min={min}
+                max={max}
+                aria-invalid={error ? 'true' : 'false'}
+                aria-describedby={describedBy}
+            />
+            {error && (
+                <p id={`${id}-error`} className="error-message" role="alert">
+                    {error}
+                </p>
+            )}
+        </div>
+    );
+};
 
 interface SelectFieldProps {
     label: string;
@@ -182,12 +194,16 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                 // starts and ends with a letter, so at least two characters.
                 // Accepts "John Smith", "José", "O'Brien", "Anne-Marie".
                 const namePattern = /^\p{L}[\p{L}\p{M} '\u2019-]*\p{L}$/u;
-                return namePattern.test(String(value).trim()) ? '' : 'Name is invalid.';
+                return namePattern.test(String(value).trim())
+                    ? ''
+                    : 'Enter your name using letters, for example Jane Doe.';
             }
             case 'email':
                 // Anchored so trailing text ("a@b.c junk") is rejected; trimmed
                 // to match how the name is validated and how both are submitted.
-                return /^\S+@\S+\.\S+$/.test(String(value).trim()) ? '' : 'Email is invalid.';
+                return /^\S+@\S+\.\S+$/.test(String(value).trim())
+                    ? ''
+                    : 'Enter an email like name@example.com.';
             case 'date': {
                 const date = String(value);
                 if (date === '') return 'Date is required.';
@@ -264,6 +280,7 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
             {/* noValidate: the form's own role="alert" messages are shown, not
                 the browser's native bubbles, so errors stay accessible and tested. */}
             <form className="booking-form" onSubmit={handleSubmit} noValidate>
+                <p className="form-note">All fields are required.</p>
                 <InputField
                     label="Name"
                     id="name"
@@ -326,6 +343,7 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     min="1"
                     max="10"
                     required
+                    hint="Between 1 and 10"
                     error={errors.guests}
                 />
 
