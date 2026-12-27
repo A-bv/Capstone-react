@@ -12,6 +12,11 @@
 .nav-logo {
     margin-left: 20px;
     max-width: 100px; /* Adjust the max-width as needed */
+    /* The wordmark is dark and made for light backgrounds; sit it on a light
+       chip so it stays readable on the dark bar. */
+    background-color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
 }
 
 .nav-items {
