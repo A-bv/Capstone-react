@@ -54,11 +54,11 @@
 .testimonial-rating {
     margin-top: 10px;
     font-size: 1.2em;
-    color: #f5d742; /* Yellow color for star rating */
+    color: #a67c00; /* Dark gold: 3:1 on the white card (WCAG 1.4.11) */
 }
 
 .star {
-    color: #f5d742; /* Yellow color for star */
+    color: #a67c00; /* Dark gold: 3:1 on the white card (WCAG 1.4.11) */
 }
 
 /* Media query for large screens */

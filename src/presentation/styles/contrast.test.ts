@@ -45,3 +45,17 @@ describe('non-text contrast (borders)', () => {
         expect(contrast(border, background)).toBeGreaterThanOrEqual(3);
     });
 });
+
+// Non-text contrast (WCAG 2.1 AA, 1.4.11): the rating stars carry the score
+// visually, so they must reach 3:1 against the white card they sit on and the
+// section behind it. Keep in step with the star colour in testimonials.css.
+const iconPairs: [string, string, string][] = [
+    ['rating star on the white card', '#a67c00', '#ffffff'], // testimonials.css
+    ['rating star on the section', '#a67c00', '#edefee'], // testimonials.css
+];
+
+describe('non-text contrast (rating stars)', () => {
+    it.each(iconPairs)('%s reaches WCAG AA (3:1)', (_label, star, background) => {
+        expect(contrast(star, background)).toBeGreaterThanOrEqual(3);
+    });
+});
