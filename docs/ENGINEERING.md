@@ -30,26 +30,3 @@ src/
   data/         mock reservations API (Meta spec)
   assets/       images
 ```
-
-## Accessibility
-
-Keyboard-operable throughout, a focus-trapped contact dialog that restores
-focus on close, ARIA-described form errors, `alt` text on every image,
-labelled star ratings, and, on each page change, the tab title updates and
-focus moves to the new page's heading.
-
-## Testing
-
-The suite (Vitest + React Testing Library) covers the booking flow, the nav,
-the contact dialog, the error boundary, the times reducer, and the
-accessibility of each page. Valid submits pass the data through and land on the
-confirmation page, invalid and past-date submits are blocked, and changing the
-date requests that day's times.
-
-## Roadmap
-
-Done: an error boundary around the routes, the booking reducer split into
-its own module (Fast Refresh), lazy-loaded below-the-fold images, a full
-TypeScript migration (source is 100% TypeScript, type-checked in CI),
-broader test coverage (nav + contact dialog), and a message shown when a
-reservation cannot be saved.

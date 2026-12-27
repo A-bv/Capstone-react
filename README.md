@@ -144,8 +144,7 @@ npm run deploy
 
 ## Engineering notes
 
-Scripts, project structure, accessibility, testing, and the roadmap:
-[docs/ENGINEERING.md](docs/ENGINEERING.md).
+Scripts and project structure: [docs/ENGINEERING.md](docs/ENGINEERING.md).
 
 ## Author
 
