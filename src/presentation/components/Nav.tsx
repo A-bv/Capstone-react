@@ -24,7 +24,10 @@ function Nav({ aboutUsRef }: NavProps) {
     };
 
     const scrollToAboutUs = useCallback(() => {
-        aboutUsRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // Respect "reduce motion": jump instead of smooth-scrolling when asked.
+        const reduceMotion =
+            window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+        aboutUsRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     }, [aboutUsRef]);
 
     // Scroll once we have actually landed on the home page (after navigation).
