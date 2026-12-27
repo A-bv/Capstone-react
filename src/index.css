@@ -14,7 +14,8 @@
 }
 
 body {
-    margin: 0;
+    /* Bottom space clears the fixed footer so it never covers content. */
+    margin: 0 0 170px;
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family:
