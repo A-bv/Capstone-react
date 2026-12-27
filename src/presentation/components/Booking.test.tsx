@@ -5,7 +5,7 @@ import Booking from './Booking';
 // Mock the reservation API so the test does not depend on the seeded-random
 // times for the real current date: fetchAPI always offers the same slots and
 // submitAPI always succeeds.
-vi.mock('../api', () => ({
+vi.mock('../../data/api', () => ({
     fetchAPI: () => ['17:00', '18:00', '19:00'],
     submitAPI: () => true,
 }));
