@@ -115,8 +115,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 **Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, with no known problem left.
 
-- **Works:** keyboard use, clear form instructions and errors, contrast, 200% zoom, narrow screens and reduced motion.
-- **Not checked:** listening with a screen reader.
+**To reach 3/3:** listen to the site with a screen reader.
 
 ## Deploy
 
