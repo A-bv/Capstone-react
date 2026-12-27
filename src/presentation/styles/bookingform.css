@@ -1,7 +1,9 @@
 /* src/presentation/styles/bookingform.css */
 
 .booking-form-section {
-    max-width: 400px;
+    /* Keep the width the page has always shown (it previously came from a
+       second, now-removed stylesheet). */
+    max-width: 600px;
     margin: 0 auto;
     padding: 20px;
     border: 1px solid #ccc;
@@ -131,6 +133,9 @@
 .form-group select {
     width: 100%;
     padding: 8px;
+    /* 1rem (16px) keeps the fields legible and stops iOS Safari zooming in on
+       tap, which it does for any field below 16px. */
+    font-size: 1rem;
     border: 1px solid #767676;
     border-radius: 4px;
     box-sizing: border-box;
