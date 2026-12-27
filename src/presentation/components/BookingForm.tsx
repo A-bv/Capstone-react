@@ -332,6 +332,12 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     emptyLabel="No times available — choose another date"
                 />
 
+                {/* Announce a full date to screen readers: the time select is
+                    disabled when empty, so the keyboard skips past it silently. */}
+                <p className="sr-only" role="status">
+                    {availableTimes.length === 0 ? 'No times available — choose another date.' : ''}
+                </p>
+
                 <InputField
                     label="Number of guests"
                     id="guests"

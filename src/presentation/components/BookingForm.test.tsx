@@ -58,6 +58,16 @@ describe('BookingForm Component', () => {
         expect(screen.queryByText(/date is required/i)).toBeInTheDocument();
     });
 
+    test('announces when a date has no times left', () => {
+        render(<BookingForm availableTimes={[]} dispatch={() => {}} submitForm={() => true} />);
+        expect(screen.getByRole('status')).toHaveTextContent(/no times available/i);
+    });
+
+    test('keeps the announcement empty while times are on offer', () => {
+        renderForm();
+        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
     test('shows error for invalid number of guests', () => {
         renderForm();
         const guestsInput = screen.getByLabelText(/number of guests/i);
