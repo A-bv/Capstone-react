@@ -30,8 +30,8 @@
   </style>
   <defs><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c4" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="1040" height="1084"/>
-  <text class="hl" x="16" y="38">Little Lemon (Web) · layered architecture</text>
-  <text class="story" x="16" y="62">The Router opens the Pages, which are made of Components. They take their look from Styling, show Assets and send data to the Mock API.</text>
+  <text class="hl" x="16" y="38">Little Lemon · React web app · Layered architecture</text>
+  <text class="story" x="16" y="62">The app is split into layers, each with its own job.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
@@ -92,15 +92,15 @@
   <text class="ds" x="704" y="260">Hold the pictures of the site.</text>
   <rect class="pill p-kb" x="704" y="269.5" width="57.6" height="16" rx="8"/><text class="k kb" x="711" y="281" textLength="43.6">FOLDER</text><text class="tn" x="769.6" y="281">assets/</text>
   <path class="link c1" d="M399.4,314.0 L399.4,334.0 M399.4,354.0 L399.4,398.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="399.4" cy="314.0" r="3.2"/>
-  <path class="link c4" d="M124.0,560.4 C46.6,560.4 65.9,491.8 65.9,423.2 M65.9,403.2 C65.9,334.6 46.6,266.0 124.0,266.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="560.4" r="3.2"/>
+  <path class="link c4" d="M124.0,560.4 L106.0,560.4 C82.0,560.4 65.9,534.8 65.9,496.3 L65.9,423.2 M65.9,403.2 L65.9,330.1 C65.9,291.6 82.0,266.0 106.0,266.0 L124.0,266.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="560.4" r="3.2"/>
   <path class="link c3" d="M286.0,474.0 L286.0,488.0 M286.0,508.0 L286.0,522.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="286.0" cy="474.0" r="3.2"/>
   <path class="link c4" d="M221.2,650.0 L221.2,664.0 M221.2,684.0 L221.2,698.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="221.2" cy="650.0" r="3.2"/>
-  <path class="link c4" d="M124.0,611.6 C55.6,611.6 72.7,668.7 72.7,725.8 M72.7,745.8 C72.7,802.9 55.6,860.0 124.0,860.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="611.6" r="3.2"/>
-  <path class="link c3" d="M448.0,436.0 C496.0,436.0 496.0,393.1 496.0,350.3 M496.0,330.3 C496.0,287.4 496.0,244.6 688.0,244.6" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="448.0" cy="436.0" r="3.2"/>
-  <path class="link c4" d="M448.0,547.6 C556.0,547.6 556.0,483.5 556.0,419.4 M556.0,399.4 C556.0,335.3 556.0,271.2 688.0,271.2" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="547.6" r="3.2"/>
-  <path class="link c4" d="M448.0,586.0 C628.0,586.0 628.0,548.5 628.0,511.0 M628.0,491.0 C628.0,453.5 628.0,416.0 688.0,416.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="586.0" r="3.2"/>
+  <path class="link c4" d="M124.0,611.6 L106.0,611.6 C86.0,611.6 72.7,632.9 72.7,664.9 L72.7,725.8 M72.7,745.8 L72.7,806.7 C72.7,838.7 86.0,860.0 106.0,860.0 L124.0,860.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="124.0" cy="611.6" r="3.2"/>
+  <path class="link c3" d="M448.0,436.0 L466.0,436.0 C484.0,436.0 496.0,416.8 496.0,388.0 L496.0,350.3 M496.0,330.3 L496.0,330.3 C496.0,278.9 565.6,244.6 670.0,244.6 L688.0,244.6" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="448.0" cy="436.0" r="3.2"/>
+  <path class="link c4" d="M448.0,547.6 L466.0,547.6 C520.0,547.6 556.0,496.3 556.0,419.4 L556.0,419.4 M556.0,399.4 L556.0,399.4 C556.0,322.5 601.6,271.2 670.0,271.2 L688.0,271.2" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="547.6" r="3.2"/>
+  <path class="link c4" d="M448.0,586.0 L466.0,586.0 C563.2,586.0 628.0,556.0 628.0,511.0 L628.0,511.0 M628.0,491.0 L628.0,483.2 C628.0,442.9 644.8,416.0 670.0,416.0 L688.0,416.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="586.0" r="3.2"/>
   <path class="link c2" d="M963.4,454.0 L963.4,474.0 M963.4,494.0 L963.4,538.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="963.4" cy="454.0" r="3.2"/>
-  <path class="link c4" d="M448.0,624.4 C484.0,624.4 484.0,606.0 520.0,606.0 M587.0,606.0 C637.5,606.0 637.5,576.0 688.0,576.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="624.4" r="3.2"/>
+  <path class="link c4" d="M448.0,624.4 L466.0,624.4 C500.2,624.4 500.2,600.2 534.5,600.2 M601.5,600.2 C635.8,600.2 635.8,576.0 670.0,576.0 L688.0,576.0" marker-end="url(#a-c4)"/><circle class="start h-c4" cx="448.0" cy="624.4" r="3.2"/>
   <text class="lbl t-c1" x="399.4" y="347.6" text-anchor="middle">opens</text>
   <rect class="lbl-bg" x="18.9" y="403.2" width="94.0" height="20.0"/><text class="lbl t-c4" x="65.9" y="416.8" text-anchor="middle">give an address</text>
   <text class="lbl t-c3" x="286.0" y="501.6" text-anchor="middle">are made of</text>
@@ -110,7 +110,7 @@
   <rect class="lbl-bg" x="539.0" y="399.4" width="34.0" height="20.0"/><text class="lbl t-c4" x="556.0" y="413.0" text-anchor="middle">show</text>
   <rect class="lbl-bg" x="588.5" y="491.0" width="79.0" height="20.0"/><text class="lbl t-c4" x="628.0" y="504.6" text-anchor="middle">send actions</text>
   <text class="lbl t-c2" x="963.4" y="487.6" text-anchor="middle">gets data</text>
-  <rect class="lbl-bg" x="520.0" y="597.0" width="67.0" height="18"/><text class="lbl t-c4" x="553.5" y="609.6" text-anchor="middle">send data</text>
+  <rect class="lbl-bg" x="534.5" y="591.2" width="67.0" height="18"/><text class="lbl t-c4" x="568.0" y="603.8" text-anchor="middle">send data</text>
   <rect class="band" x="16" y="948" width="1008" height="120" rx="14"/>
   <text class="layer" x="32" y="970">PLATFORM</text>
   <text class="sub" x="125.6" y="970">what everything above is written in and runs on</text>
