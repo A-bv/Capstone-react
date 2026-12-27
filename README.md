@@ -18,76 +18,87 @@
 
 ## Architecture
 
-The app follows a layered architecture (Presentation, Logic, Data):
-
-- **Presentation:** UI elements that show the data and handle the user's actions.
-- **Logic:** the rules that work out the result of an action.
-  - e.g. `updateTimes` returns the times on offer for the date the visitor picks.
-- **Data:** provides the data and receives what the user submits.
-
-On the diagram, Navigation and Built-in content are two more layers.
+The app follows a layered architecture.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages, which are made of Components. Components give the Router an address, take their look from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API. Pages also show Assets. There is no server.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
+The three main layers are **Presentation** (what the visitor sees), **Logic** (the rules behind the pages) and **Data** (where the data comes from).
+
 <details>
 <summary><b>Built with</b></summary>
 
-| Role | Kind | Name |
-| --- | --- | --- |
-| Router | `LIBRARY` | [react-router-dom](https://www.npmjs.com/package/react-router-dom) |
-| Local state | `LIBRARY` | [react](https://www.npmjs.com/package/react) |
-| React | `LIBRARY` | [react-dom](https://www.npmjs.com/package/react-dom) |
+| Part | Name | Used for | From |
+| --- | --- | --- | --- |
+| Router | [react-router-dom](https://www.npmjs.com/package/react-router-dom) | opening a page from its address | Remix |
+| React | [react-dom](https://www.npmjs.com/package/react-dom) | drawing the site in the browser | Meta |
 
 </details>
 
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-- **Redux** sends every change through one shared store. Here components keep their own state, so that store is not needed.
-- **Next.js** renders pages on a server. Here the site is static files, so there is no server to render on.
-- **Feature folders** group the code by feature. Here the site has three pages, so the code is grouped by layer.
+- **Redux:** one store for the whole app, but the pages have almost nothing to share.
+- **Next.js:** prepares the pages on a server, but this site has none.
+- **Clean Architecture:** an extra layer between the pages and the data, which would mostly pass calls along.
+- **Feature folders:** the code grouped by feature, which helps once an app has many of them.
 
 </details>
 
-### Workflow
+<details>
+<summary><b>Example workflow: booking a table</b></summary>
 
-- **Pick a date:** the form sends the new date to the Reducer, which gets that day's times from the Mock API.
-- **Book:** the booking component sends a valid form to the Mock API, then gives the Router the address of the confirmation page.
-  - e.g. `/confirmed`.
+1. The visitor clicks "Booking". The **Router** opens the **Page**.
+2. The visitor picks a date. A **Component** sends it to the **Reducer**.
+3. The **Reducer** gets the times of that day from the **Mock API** and leaves out those already past.
+4. The visitor fills in the form. The **Component** keeps the values in **Local state**.
+5. The visitor sends the form. The **Component** checks it, then gives it to the **Mock API**.
+6. The **Component** gives the **Router** the address of the confirmation page, which opens.
+
+</details>
+
+## Technical choices
+
+### Mock API
+
+A stand-in for a server, inside the browser.
+
+- **How:** it works out the times from the date and accepts every booking, but saves nothing.
+- **Why:** anyone can try the whole booking without a server.
 
 ### Navigation
 
-- **Unknown address:** the Router opens the home page.
+A page's address comes after a `#`, e.g. `#/booking`.
 
-### Presentation
+- **How:** the host always sends the same file, and React Router reads what comes after the `#`.
+- **Why:** a link can open a page directly on a simple host, e.g. GitHub Pages.
 
-- **Components:** the top bar and the footer are the same on every page.
-  - e.g. the home page is `Header`, `Main`, `Testimonials` and `AboutUs`, between `Nav` and `Footer`.
-- **Styling:** plain CSS files, with no styling library.
-- **Local state:** `useState` holds a component's values while it is shown.
-  - e.g. what the visitor types in the form and the errors it shows, and whether the top bar's menu is open.
-- **Field checks:** the form checks a field when the visitor leaves it, and again on submit.
-  - e.g. `BookingForm` refuses a date in the past. The occasion is not checked: it always has a value.
+### Local state
 
-### Logic
+- **`useState`:** a component redraws when one of its values changes, e.g. the name typed in the form.
+- **`useReducer`:** the values change only through the **Reducer**, e.g. the times on offer.
 
-- **Reducer:** when the date is today, it leaves out the times that have passed.
-- **Local dates:** the Reducer reads the picked date in the visitor's time zone, so the times are those of the day picked.
-  - e.g. `parseLocalDate`.
+### Separate rules
 
-### Data
+A reducer is a rule: a function that takes the current values and an action, and returns the new values.
 
-- **Mock API:** works out the times on offer from the day of the month, and accepts every booking.
-  - e.g. `fetchAPI` and `submitAPI`.
+- **How:** the form sends the action, e.g. a new date, and the reducer returns the times on offer.
+- **Why:** tests can check a rule without opening a page.
+
+### TypeScript
+
+The code says what kind of value it expects.
+
+- **How:** the compiler checks the code, e.g. the reducer can't be sent an unknown action.
+- **Why:** a mistake shows up while coding, not on the site.
 
 ## Tests
 
