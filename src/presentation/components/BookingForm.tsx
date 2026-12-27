@@ -173,6 +173,10 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
             ? formData.time
             : (availableTimes[0] ?? '');
 
+    // Before a date is picked (or after it is cleared) there are no times to
+    // show, but the field should ask for a date, not claim the date is full.
+    const noDateChosen = formData.date === '';
+
     const [errors, setErrors] = useState<FormErrors>({
         name: '',
         email: '',
@@ -329,13 +333,20 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                     onBlur={handleBlur}
                     options={availableTimes}
                     error={errors.time}
-                    emptyLabel="No times available — choose another date"
+                    emptyLabel={
+                        noDateChosen
+                            ? 'Choose a date to see times'
+                            : 'No times available — choose another date'
+                    }
                 />
 
                 {/* Announce a full date to screen readers: the time select is
-                    disabled when empty, so the keyboard skips past it silently. */}
+                    disabled when empty, so the keyboard skips past it silently.
+                    Only once a date is actually chosen, not before. */}
                 <p className="sr-only" role="status">
-                    {availableTimes.length === 0 ? 'No times available — choose another date.' : ''}
+                    {!noDateChosen && availableTimes.length === 0
+                        ? 'No times available — choose another date.'
+                        : ''}
                 </p>
 
                 <InputField

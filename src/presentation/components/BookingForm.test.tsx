@@ -58,8 +58,16 @@ describe('BookingForm Component', () => {
         expect(screen.queryByText(/date is required/i)).toBeInTheDocument();
     });
 
-    test('announces when a date has no times left', () => {
+    test('asks for a date before one is chosen, rather than claiming none are left', () => {
         render(<BookingForm availableTimes={[]} dispatch={() => {}} submitForm={() => true} />);
+        expect(screen.getByText(/choose a date to see times/i)).toBeInTheDocument();
+        // No date yet, so nothing is announced.
+        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
+    test('announces only once a chosen date has no times left', () => {
+        render(<BookingForm availableTimes={[]} dispatch={() => {}} submitForm={() => true} />);
+        fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: FUTURE_DATE } });
         expect(screen.getByRole('status')).toHaveTextContent(/no times available/i);
     });
 
