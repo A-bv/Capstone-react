@@ -190,6 +190,10 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     // Shown when a valid reservation still could not be saved.
     const [submitError, setSubmitError] = useState('');
 
+    // Tells the guest, in view and aloud, when changing the date moved them off
+    // the time they had picked.
+    const [timeNotice, setTimeNotice] = useState('');
+
     // Validate a single field and return its error message ('' when valid)
     const validateField = (name: string, value: string | number): string => {
         switch (name) {
@@ -250,7 +254,45 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
         // Refresh available times when the date changes: the page fetches the
         // times here and hands them to the reducer, which only stores them.
         if (name === 'date') {
-            dispatch({ type: 'UPDATE_TIMES', times: value ? availableTimesFor(value) : [] });
+            const newTimes = value ? availableTimesFor(value) : [];
+            dispatch({ type: 'UPDATE_TIMES', times: newTimes });
+
+            // Date cleared: the times go away and any chosen time is dropped, so
+            // a stale slot can't be submitted. No "replaced" note — there is no
+            // new date it would refer to; the field just asks for a date again.
+            if (!value) {
+                setTimeNotice('');
+                setFormData((prev) => ({ ...prev, date: '', time: '' }) as BookingFormState);
+                if (touched.date) {
+                    setErrors((prev) => ({ ...prev, date: validateField('date', '') }));
+                }
+                return;
+            }
+
+            // If the guest had picked a time the new date doesn't offer, move
+            // them to the first open slot and say so, instead of swapping it
+            // silently (the chosen time is otherwise replaced without a word).
+            if (formData.time && !newTimes.includes(formData.time)) {
+                const replacement = newTimes[0] ?? '';
+                setTimeNotice(
+                    replacement
+                        ? `${formData.time} isn't available on that date, so we've moved you to ${replacement}.`
+                        : `${formData.time} isn't available on that date. Pick another date to see open times.`,
+                );
+                setFormData(
+                    (prev) => ({ ...prev, date: value, time: replacement }) as BookingFormState,
+                );
+                if (touched.date) {
+                    setErrors((prev) => ({ ...prev, date: validateField('date', value) }));
+                }
+                return;
+            }
+
+            setTimeNotice('');
+        } else if (name === 'time') {
+            // The guest is choosing a time themselves, so drop any earlier
+            // "we moved you" note.
+            setTimeNotice('');
         }
 
         // Keep the raw text, so clearing a field (e.g. guests) leaves it empty.
@@ -352,6 +394,14 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
                         ? 'No times available — choose another date.'
                         : ''}
                 </p>
+
+                {/* Seen and read aloud: tells the guest when choosing a new date
+                    moved them off the time they had picked. */}
+                {timeNotice && (
+                    <p className="time-notice" role="status">
+                        {timeNotice}
+                    </p>
+                )}
 
                 <InputField
                     label="Number of guests"

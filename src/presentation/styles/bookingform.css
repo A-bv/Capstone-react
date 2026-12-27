@@ -107,6 +107,15 @@
     margin-bottom: 0.5rem;
 }
 
+/* Shown below the time field when changing the date moves the guest off the
+   time they had picked. role="status" also reads it aloud. */
+.time-notice {
+    color: #595959; /* dark grey: meets WCAG AA (6.9:1) on the form card */
+    font-size: 0.875em;
+    font-weight: 600;
+    margin: 0.25rem 0 0;
+}
+
 /* Off-screen but still read aloud: carries the live "no times" announcement. */
 .sr-only {
     position: absolute;
