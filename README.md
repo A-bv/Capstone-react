@@ -1,20 +1,20 @@
 # Little Lemon (Web)
 
-**Browse a Mediterranean restaurant's specials and reviews, then book a table.**
+**A restaurant's website, where you can read about the food and book a table.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-The website of the Meta Front-End Developer capstone, built with React and TypeScript. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). The design follows this [Figma prototype](wireframe-little-lemon-react.fig). **Live site: [a-bv.github.io/Capstone-react](https://a-bv.github.io/Capstone-react/).**
+**[Open the live site](https://a-bv.github.io/Capstone-react/).** First built as the final project of Meta's Front-End Developer course. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). See also the [Figma prototype](wireframe-little-lemon-react.fig).
 
 ## Features
 
-- **Book a table:** a reservation form that checks your details and confirms your booking. It's a demo, so the booking is not saved.
-- **Browse the restaurant:** daily specials and customer reviews on the home page (sample content, not live data).
-- **Works on any screen:** the layout and navigation adapt from phone to desktop.
-- **Get in touch:** a dialog with the restaurant's address, phone and email, and a jump to the About section from the top bar.
+- **Booking:** pick a date, a time and the number of guests, then get a confirmation.
+- **Home page:** read the daily specials, the reviews and the restaurant's story.
+- **Contact:** find the address, the phone number and the email from any page.
+- **Any screen:** the pages adapt from a phone to a desktop.
 
 ## Architecture
 
@@ -89,6 +89,25 @@ On the diagram, Navigation and Built-in content are two more layers.
 - **Mock API:** works out the times on offer from the day of the month, and accepts every booking.
   - e.g. `fetchAPI` and `submitAPI`.
 
+## Tests
+
+- **Unit and component tests (Vitest, Testing Library):** the booking form, the times on offer and the contact dialog.
+- **Accessibility tests (axe):** every page, and the contrast of the colors.
+- **Browser tests (Playwright):** a booking, and the menu on a phone. They run on a computer, not in CI.
+- **CI:** GitHub Actions runs the other tests and the code checks on every push to main.
+
+## What's real and what isn't
+
+- **Bookings:** simulated. Every booking is accepted and none is saved.
+- **Times:** made up from the date, not from a real restaurant.
+- **Specials and reviews:** examples.
+
+## Accessibility
+
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, with no known problem left.
+
+**To reach 3/3:** listen to the site with a screen reader.
+
 ## Build & run
 
 Requires Node.js 22 or later and npm.
@@ -102,20 +121,7 @@ npm start
 
 The site runs at `http://localhost:5173/Capstone-react/`.
 
-## Tests
-
-- **Booking flow:** the checks on the form, the times offered for a date, and the confirmation page, which opens only after a booking.
-- **Accessibility:** every page is checked against the WCAG 2.1 A and AA rules, and the color pairs against the AA contrast ratio.
-- **Shared UI:** the top bar, the contact dialog, and the screen shown when a page fails.
-- **Real browser:** a booking, and the navigation at phone width. These run separately, not in CI.
-- **CI:** GitHub Actions runs the other tests on every push to `main` and every pull request, with formatting, linting and type checks.
-- **Run:** `npm test`, and `npm run test:e2e` for the real browser.
-
-## Accessibility
-
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, with no known problem left.
-
-**To reach 3/3:** listen to the site with a screen reader.
+Run `npm test` for the tests. For the browser tests, run `npx playwright install chromium` once, then `npm run test:e2e`.
 
 ## Deploy
 
