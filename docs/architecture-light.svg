@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1084" width="1100" height="1084" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon (Web) architecture</title>
-  <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses. The Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Rules and send data to the Mock API. The Rules get data from the Mock API.</desc>
+  <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses. The Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, ask the Rules and send data to the Mock API. The Rules get data from the Mock API. There is no networking.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -20,6 +20,11 @@
     .pill { fill-opacity: 0.11; }
     .p-kb { fill: #0969da; } .p-kp { fill: #8250df; } .p-kg { fill: #1a7f37; } .p-ko { fill: #bc4c00; } .p-kn { fill: #8c959f; }
 
+    .band-dash { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .card-dash { fill: #ffffff; stroke: #afb8c1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .layer-off { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; letter-spacing: 0.1em; }
+    .nm-off { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6e7781; }
+
     .dash { stroke-dasharray: 7 3; }
     .hl { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .story { font: 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
@@ -34,6 +39,7 @@
   <text class="story" x="16" y="62">The app is split into layers, each with its own job.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link c1" d="M318,98 L366,98" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/><text class="lg" x="376" y="102">each uses the other</text>
+  <rect class="band-dash" x="618" y="90" width="34" height="16" rx="5"/><text class="lg" x="662" y="102">a layer this app does not have</text>
   <rect class="pill p-kb" x="16.0" y="114.5" width="50.5" height="16" rx="8"/><text class="k kb" x="23.0" y="126" textLength="36.5">FILES</text><text class="lg" x="74.5" y="126">the app's own code</text>
   <rect class="pill p-kp" x="318.0" y="114.5" width="64.7" height="16" rx="8"/><text class="k kp" x="325.0" y="126" textLength="50.7">LIBRARY</text><text class="lg" x="390.7" y="126">imported code the app calls</text>
   <rect class="pill p-kb" x="618.0" y="114.5" width="57.6" height="16" rx="8"/><text class="k kb" x="625.0" y="126" textLength="43.6">FOLDER</text><text class="lg" x="683.6" y="126">a folder of the app's files</text>
@@ -53,13 +59,16 @@
   <text class="sub" x="819.0" y="366">rules behind the pages</text>
   <rect class="band" x="740" y="504" width="340" height="120" rx="14"/>
   <text class="layer" x="756" y="526">DATA</text>
-  <text class="sub" x="808.8" y="526">where the data comes from</text>
+  <text class="sub" x="808.8" y="526">made up in the browser</text>
+  <rect class="band-dash" x="740" y="722" width="340" height="100" rx="14"/>
+  <text class="layer-off" x="756" y="744">NETWORKING</text>
+  <text class="sub" x="870.0" y="744">talking to a server</text>
   <rect class="card" x="184" y="218" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c1" x="184" y="221" width="4" height="90" rx="2"/>
   <text class="nm" x="200" y="240">Router</text>
   <rect class="go" x="444" y="226" width="54" height="18" rx="9"/><text class="go-t" x="471" y="238.8" text-anchor="middle" textLength="36">START</text>
   <text class="ds" x="200" y="260">Opens a page when given its address.</text>
-  <rect class="pill p-kp" x="200" y="269.5" width="64.7" height="16" rx="8"/><text class="k kp" x="207" y="281" textLength="50.7">LIBRARY</text><text class="tn" x="272.7" y="281">routing library</text>
+  <rect class="pill p-kp" x="200" y="269.5" width="64.7" height="16" rx="8"/><text class="k kp" x="207" y="281" textLength="50.7">LIBRARY</text><text class="tn" x="272.7" y="281">navigation library</text>
   <rect class="pill p-kb" x="200" y="289.5" width="50.5" height="16" rx="8"/><text class="k kb" x="207" y="301" textLength="36.5">FILES</text><text class="tn" x="258.5" y="301">navigation/Name.tsx</text>
   <rect class="card" x="184" y="398" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="184" y="401" width="4" height="70" rx="2"/>
@@ -73,7 +82,7 @@
   <rect class="card" x="184" y="646" width="324" height="128" rx="10" filter="url(#sh)"/>
   <rect class="h-c4" x="184" y="649" width="4" height="122" rx="2"/>
   <text class="nm" x="200" y="668">Components</text>
-  <text class="ds" x="200" y="688">Draw each page's pieces and the frame around it.</text>
+  <text class="ds" x="200" y="688">Draw the top bar, footer and each page's pieces.</text>
   <rect class="pill p-kb" x="200" y="697.5" width="50.5" height="16" rx="8"/><text class="k kb" x="207" y="709" textLength="36.5">FILES</text><text class="tn" x="258.5" y="709">presentation/components/Name.tsx</text>
   <rect class="card" x="184" y="822" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="200" y="844">Local state</text>
@@ -92,6 +101,9 @@
   <text class="nm" x="764" y="240">Assets</text>
   <text class="ds" x="764" y="260">Hold the pictures of the site.</text>
   <rect class="pill p-kb" x="764" y="269.5" width="57.6" height="16" rx="8"/><text class="k kb" x="771" y="281" textLength="43.6">FOLDER</text><text class="tn" x="829.6" y="281">assets/</text>
+  <rect class="card-dash" x="748" y="756" width="324" height="56" rx="10" filter="url(#sh)"/>
+  <text class="nm-off" x="764" y="778">None</text>
+  <text class="ds" x="764" y="798">No server: nothing leaves the browser.</text>
   <path class="link c1" d="M459.4,314.0 L459.4,334.0 M459.4,354.0 L459.4,398.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
   <path class="link c1" d="M184.0,266.0 L166.0,266.0 C120.7,266.0 90.5,314.3 90.5,386.7 L90.5,425.2 M90.5,445.2 L90.5,589.3 C90.5,661.7 120.7,710.0 166.0,710.0 L184.0,710.0" marker-end="url(#a-c1)" marker-start="url(#a-c1)"/>
   <path class="link c3" d="M184.0,451.2 L166.0,451.2 C147.9,451.2 135.8,470.5 135.8,499.5 L135.8,554.6 M135.8,574.6 L135.8,629.7 C135.8,658.7 147.9,678.0 166.0,678.0 L184.0,678.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="184.0" cy="451.2" r="3.2"/>
@@ -110,7 +122,7 @@
   <text class="lbl t-c4" x="346.0" y="801.6" text-anchor="middle">keep values</text>
   <rect class="lbl-bg" x="527.0" y="330.3" width="34.0" height="20.0"/><text class="lbl t-c3" x="544.0" y="343.9" text-anchor="middle">show</text>
   <rect class="lbl-bg" x="582.2" y="402.1" width="34.0" height="20.0"/><text class="lbl t-c4" x="599.2" y="415.7" text-anchor="middle">show</text>
-  <rect class="lbl-bg" x="622.1" y="509.5" width="79.0" height="20.0"/><text class="lbl t-c4" x="661.6" y="523.1" text-anchor="middle">send actions</text>
+  <rect class="lbl-bg" x="647.6" y="509.5" width="28.0" height="20.0"/><text class="lbl t-c4" x="661.6" y="523.1" text-anchor="middle">ask</text>
   <text class="lbl t-c2" x="1023.4" y="487.6" text-anchor="middle">get data</text>
   <rect class="lbl-bg" x="681.5" y="665.1" width="61.0" height="20.0"/><text class="lbl t-c4" x="712.0" y="678.7" text-anchor="middle">send data</text>
   <text class="lbl t-c3" x="346.0" y="501.6" text-anchor="middle">take their look</text>

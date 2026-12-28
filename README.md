@@ -18,20 +18,18 @@
 
 ## Architecture
 
-The app follows a layered architecture.
-
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Rules and send data to the Mock API. The Rules get data from the Mock API.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, ask the Rules and send data to the Mock API. The Rules get data from the Mock API. There is no networking.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-The three main layers are **Presentation** (what the visitor sees), **Logic** (the rules behind the pages) and **Data** (where the data comes from).
+The main layers are **Navigation** (which page is shown), **Presentation** (what the visitor sees), **Logic** (the rules behind the pages) and **Data** (made up in the browser). In **Navigation**, the **Router** opens a page from its address, so a link can open one directly, e.g. the booking page.
 
 <details>
 <summary><b>Built with</b></summary>
@@ -65,41 +63,6 @@ The three main layers are **Presentation** (what the visitor sees), **Logic** (t
 
 </details>
 
-## Technical choices
-
-### Mock API
-
-A stand-in for a server, inside the browser.
-
-- **How:** it works out the times from the date and accepts every booking, but saves nothing.
-- **Why:** anyone can try the whole booking without a server.
-
-### Navigation
-
-A page's address comes after a `#`, e.g. `#/booking`.
-
-- **How:** the host always sends the same file, and React Router reads what comes after the `#`.
-- **Why:** a link can open a page directly on a simple host, e.g. GitHub Pages.
-
-### Local state
-
-- **`useState`:** a component redraws when one of its values changes, e.g. the name typed in the form.
-- **`useReducer`:** the values change only through a reducer, one of the **Rules**, e.g. the times on offer.
-
-### Separate rules
-
-A reducer is a rule: a function that takes the current values and an action, and returns the new values.
-
-- **How:** when the date changes, one rule works out the times on offer, and the reducer keeps them.
-- **Why:** tests can check a rule without opening a page.
-
-### TypeScript
-
-The code says what kind of value it expects.
-
-- **How:** the compiler checks the code, e.g. the reducer can't be sent an unknown action.
-- **Why:** a mistake shows up while coding, not on the site.
-
 ## Tests
 
 - **Unit and component tests (Vitest, Testing Library):** the booking form, the times on offer and the contact dialog.
@@ -109,9 +72,8 @@ The code says what kind of value it expects.
 
 ## What's real and what isn't
 
-- **Bookings:** simulated. Every booking is accepted and none is saved.
-- **Times:** made up from the date, not from a real restaurant.
-- **Specials and reviews:** examples.
+- **Booking:** simulated, since the site has no server. The Mock API, a stand-in inside the browser, works out the times from the date and accepts every booking, but saves nothing.
+- **Restaurant:** fictional. Its dishes, reviews and contact details are made up.
 
 ## Accessibility
 
