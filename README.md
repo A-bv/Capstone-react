@@ -1,20 +1,20 @@
 # Little Lemon (Web)
 
-**A restaurant's website, where you can read about the food and book a table.**
+**Browse the menu and book a table at Little Lemon.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-**[Open the live site](https://a-bv.github.io/Capstone-react/).** First built as the final project of Meta's Front-End Developer course. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native). See also the [Figma prototype](wireframe-little-lemon-react.fig).
+**[▶ Open the live site](https://a-bv.github.io/Capstone-react/)**
+
+First built as the final project of Meta's Front-End Developer course. Also built for [iOS](https://github.com/A-bv/Capstone-iOS) and [React Native](https://github.com/A-bv/Capstone-react-native).
 
 ## Features
 
-- **Booking:** pick a date, a time and the number of guests, then get a confirmation.
-- **Home page:** read the daily specials, the reviews and the restaurant's story.
-- **Contact:** find the address, the phone number and the email from any page.
-- **Any screen:** the pages adapt from a phone to a desktop.
+- **Book a table:** pick a date and choose from the times still open.
+- **Meet the restaurant:** read its daily specials, its reviews and its story.
 
 ## Architecture
 
@@ -96,17 +96,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 Run `npm test` for the tests. For the browser tests, run `npx playwright install chromium` once, then `npm run test:e2e`.
 
-## Deploy
-
-The site is published to GitHub Pages with:
-
-```bash
-npm run deploy
-```
-
-## Engineering notes
-
-Scripts and project structure: [docs/ENGINEERING.md](docs/ENGINEERING.md).
+See also the [other scripts and the project structure](docs/ENGINEERING.md), and the [design file](wireframe-little-lemon-react.fig), which opens in Figma.
 
 ## Author
 
