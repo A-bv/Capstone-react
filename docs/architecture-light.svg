@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1084" width="1100" height="1084" role="img" aria-labelledby="title desc">
   <title id="title">Little Lemon (Web) architecture</title>
-  <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses. The Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API.</desc>
+  <desc id="desc">How the site is built, one block per layer, with arrows from each part to the parts it uses. The Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Rules and send data to the Mock API. The Rules get data from the Mock API.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -81,8 +81,8 @@
   <rect class="pill p-kp" x="200" y="873.5" width="64.7" height="16" rx="8"/><text class="k kp" x="207" y="885" textLength="50.7">LIBRARY</text><text class="tn" x="272.7" y="885">React (useState, useReducer)</text>
   <rect class="card" x="748" y="378" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c2" x="748" y="381" width="4" height="70" rx="2"/>
-  <text class="nm" x="764" y="400">Reducer</text>
-  <text class="ds" x="764" y="420">Works out the new values after each action.</text>
+  <text class="nm" x="764" y="400">Rules</text>
+  <text class="ds" x="764" y="420">Work out the values that components show.</text>
   <rect class="pill p-kb" x="764" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="771" y="441" textLength="36.5">FILES</text><text class="tn" x="822.5" y="441">logic/nameReducer.ts</text>
   <rect class="card" x="748" y="538" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="764" y="560">Mock API</text>
@@ -111,7 +111,7 @@
   <rect class="lbl-bg" x="527.0" y="330.3" width="34.0" height="20.0"/><text class="lbl t-c3" x="544.0" y="343.9" text-anchor="middle">show</text>
   <rect class="lbl-bg" x="582.2" y="402.1" width="34.0" height="20.0"/><text class="lbl t-c4" x="599.2" y="415.7" text-anchor="middle">show</text>
   <rect class="lbl-bg" x="622.1" y="509.5" width="79.0" height="20.0"/><text class="lbl t-c4" x="661.6" y="523.1" text-anchor="middle">send actions</text>
-  <text class="lbl t-c2" x="1023.4" y="487.6" text-anchor="middle">gets data</text>
+  <text class="lbl t-c2" x="1023.4" y="487.6" text-anchor="middle">get data</text>
   <rect class="lbl-bg" x="681.5" y="665.1" width="61.0" height="20.0"/><text class="lbl t-c4" x="712.0" y="678.7" text-anchor="middle">send data</text>
   <text class="lbl t-c3" x="346.0" y="501.6" text-anchor="middle">take their look</text>
   <rect class="band" x="16" y="948" width="1068" height="120" rx="14"/>

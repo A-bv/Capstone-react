@@ -24,7 +24,7 @@ The app follows a layered architecture.
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Reducer and send data to the Mock API. The Reducer gets data from the Mock API.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, send actions to the Rules and send data to the Mock API. The Rules get data from the Mock API.">
     </picture>
   </a>
   <br>
@@ -57,8 +57,8 @@ The three main layers are **Presentation** (what the visitor sees), **Logic** (t
 <summary><b>Example workflow: booking a table</b></summary>
 
 1. The visitor clicks "Booking". The **Router** opens the **Page**.
-2. The visitor picks a date. A **Component** sends it to the **Reducer**.
-3. The **Reducer** gets the times of that day from the **Mock API** and leaves out those already past.
+2. The visitor picks a date. A **Component** asks the **Rules** for the times of that day.
+3. The **Rules** get them from the **Mock API** and leave out those already past.
 4. The visitor fills in the form. The **Component** keeps the values in **Local state**.
 5. The visitor sends the form. The **Component** checks it, then gives it to the **Mock API**.
 6. The **Component** gives the **Router** the address of the confirmation page, which opens.
@@ -84,13 +84,13 @@ A page's address comes after a `#`, e.g. `#/booking`.
 ### Local state
 
 - **`useState`:** a component redraws when one of its values changes, e.g. the name typed in the form.
-- **`useReducer`:** the values change only through the **Reducer**, e.g. the times on offer.
+- **`useReducer`:** the values change only through a reducer, one of the **Rules**, e.g. the times on offer.
 
 ### Separate rules
 
 A reducer is a rule: a function that takes the current values and an action, and returns the new values.
 
-- **How:** the form sends the action, e.g. a new date, and the reducer returns the times on offer.
+- **How:** when the date changes, one rule works out the times on offer, and the reducer keeps them.
 - **Why:** tests can check a rule without opening a page.
 
 ### TypeScript
