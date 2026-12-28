@@ -61,19 +61,37 @@ describe('BookingForm Component', () => {
     test('asks for a date before one is chosen, rather than claiming none are left', () => {
         render(<BookingForm availableTimes={[]} dispatch={() => {}} submitForm={() => true} />);
         expect(screen.getByText(/choose a date to see times/i)).toBeInTheDocument();
-        // No date yet, so nothing is announced.
-        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+        // No date yet, so neither live region announces anything.
+        screen.getAllByRole('status').forEach((region) => expect(region).toBeEmptyDOMElement());
+    });
+
+    test('keeps the changed-time live region in the DOM while empty', () => {
+        // It must be present before its text changes, or screen readers skip the
+        // announcement (WCAG 4.1.3): a region added with its text may go unread.
+        const { container } = renderForm();
+        const region = container.querySelector('.time-notice');
+        expect(region).toBeInTheDocument();
+        expect(region).toHaveAttribute('role', 'status');
+        expect(region).toBeEmptyDOMElement();
     });
 
     test('announces only once a chosen date has no times left', () => {
         render(<BookingForm availableTimes={[]} dispatch={() => {}} submitForm={() => true} />);
         fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: FUTURE_DATE } });
-        expect(screen.getByRole('status')).toHaveTextContent(/no times available/i);
+
+        // Exactly one of the two live regions carries the message, not both
+        // saying nearly the same thing.
+        const statuses = screen.getAllByRole('status');
+        const announcing = statuses.filter((s) => /no times available/i.test(s.textContent || ''));
+        expect(announcing).toHaveLength(1);
+        statuses
+            .filter((s) => !announcing.includes(s))
+            .forEach((s) => expect(s).toBeEmptyDOMElement());
     });
 
-    test('keeps the announcement empty while times are on offer', () => {
+    test('keeps the announcements empty while times are on offer', () => {
         renderForm();
-        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+        screen.getAllByRole('status').forEach((region) => expect(region).toBeEmptyDOMElement());
     });
 
     test('shows error for invalid number of guests', () => {

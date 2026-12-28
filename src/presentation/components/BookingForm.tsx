@@ -388,20 +388,23 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
 
                 {/* Announce a full date to screen readers: the time select is
                     disabled when empty, so the keyboard skips past it silently.
-                    Only once a date is actually chosen, not before. */}
+                    Only once a date is chosen, and not when the notice below is
+                    already saying the same thing, so it isn't announced twice. */}
                 <p className="sr-only" role="status">
-                    {!noDateChosen && availableTimes.length === 0
+                    {!noDateChosen && availableTimes.length === 0 && !timeNotice
                         ? 'No times available — choose another date.'
                         : ''}
                 </p>
 
                 {/* Seen and read aloud: tells the guest when choosing a new date
-                    moved them off the time they had picked. */}
-                {timeNotice && (
-                    <p className="time-notice" role="status">
-                        {timeNotice}
-                    </p>
-                )}
+                    moved them off the time they had picked. Always in the DOM
+                    (empty when there's nothing to say) so screen readers announce
+                    the text when it changes — a live region added together with
+                    its text may go unread (WCAG 4.1.3). It collapses to nothing
+                    on screen while empty (see .time-notice:empty). */}
+                <p className="time-notice" role="status">
+                    {timeNotice}
+                </p>
 
                 <InputField
                     label="Number of guests"
