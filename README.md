@@ -96,7 +96,7 @@ The site runs at `http://localhost:5173/Capstone-react/`.
 
 Run `npm test` for the tests. For the browser tests, run `npx playwright install chromium` once, then `npm run test:e2e`.
 
-See also the [other scripts and the project structure](docs/ENGINEERING.md), and the [design file](wireframe-little-lemon-react.fig), which opens in Figma.
+To see the design, download the [design file](wireframe-little-lemon-react.fig) and open it in Figma.
 
 ## Author
 
