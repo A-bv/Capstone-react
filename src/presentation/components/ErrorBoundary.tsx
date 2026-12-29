@@ -2,6 +2,10 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 interface Props {
     children: ReactNode;
+    // When this value changes, a shown error is cleared. The app passes the
+    // current route path, so moving to another page leaves the error behind
+    // instead of showing the fallback until a reload.
+    resetKey?: unknown;
 }
 
 interface State {
@@ -20,6 +24,14 @@ class ErrorBoundary extends Component<Props, State> {
     componentDidCatch(error: Error, info: ErrorInfo) {
         // A real app would report this to an error-tracking service.
         console.error('Unhandled UI error:', error, info);
+    }
+
+    componentDidUpdate(prevProps: Props) {
+        // Clear a shown error once resetKey changes (the visitor navigated), so
+        // the fallback doesn't linger on the next page.
+        if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+            this.setState({ hasError: false });
+        }
     }
 
     render() {

@@ -30,3 +30,28 @@ test('renders children when nothing throws', () => {
 
     expect(screen.getByText('All good')).toBeInTheDocument();
 });
+
+test('clears the error when the reset key changes, as on navigation', () => {
+    // Error boundaries log the caught error; silence the expected noise.
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { rerender } = render(
+        <ErrorBoundary resetKey="/booking">
+            <Boom />
+        </ErrorBoundary>,
+    );
+    expect(screen.getByText(/something went wrong/i)).toBeInTheDocument();
+
+    // The visitor moves to another page: the reset key changes and that page
+    // renders fine, so the fallback is gone instead of lingering until a reload.
+    rerender(
+        <ErrorBoundary resetKey="/">
+            <p>Home page</p>
+        </ErrorBoundary>,
+    );
+
+    expect(screen.queryByText(/something went wrong/i)).not.toBeInTheDocument();
+    expect(screen.getByText('Home page')).toBeInTheDocument();
+
+    spy.mockRestore();
+});

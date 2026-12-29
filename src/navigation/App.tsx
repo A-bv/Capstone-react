@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Nav from '../presentation/components/Nav';
 import Footer from '../presentation/components/Footer';
@@ -29,6 +29,23 @@ function RouteChange() {
     return null;
 }
 
+// The routed pages, wrapped in an error boundary that resets on navigation.
+// The location is read here (inside the Router) and passed as the boundary's
+// reset key, so a crash on one page doesn't follow the visitor to the next.
+function RoutedContent({ aboutUsRef }: { aboutUsRef: RefObject<HTMLDivElement> }) {
+    const { pathname } = useLocation();
+    return (
+        <ErrorBoundary resetKey={pathname}>
+            <Routes>
+                <Route path="/" element={<HomePageScreen aboutUsRef={aboutUsRef} />} />
+                <Route path="/booking" element={<BookingPage />} />
+                <Route path="/confirmed" element={<ConfirmedBooking />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+        </ErrorBoundary>
+    );
+}
+
 function App() {
     const aboutUsRef = useRef<HTMLDivElement>(null);
 
@@ -37,14 +54,7 @@ function App() {
             <RouteChange />
             <div className="App">
                 <Nav aboutUsRef={aboutUsRef} />
-                <ErrorBoundary>
-                    <Routes>
-                        <Route path="/" element={<HomePageScreen aboutUsRef={aboutUsRef} />} />
-                        <Route path="/booking" element={<BookingPage />} />
-                        <Route path="/confirmed" element={<ConfirmedBooking />} />
-                        <Route path="*" element={<Navigate to="/" replace />} />
-                    </Routes>
-                </ErrorBoundary>
+                <RoutedContent aboutUsRef={aboutUsRef} />
                 <Footer />
             </div>
         </HashRouter>
