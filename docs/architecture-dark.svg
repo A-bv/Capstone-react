@@ -114,8 +114,8 @@
   <rect class="card" x="748" y="378" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c2" x="748" y="381" width="4" height="70" rx="2"/>
   <text class="nm" x="764" y="400">Rules</text>
-  <text class="ds" x="764" y="420">Work out the values that components show.</text>
-  <rect class="pill p-kb" x="764" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="771" y="441" textLength="36.5">FILES</text><text class="tn" x="822.5" y="441">logic/nameReducer.ts</text>
+  <text class="ds" x="764" y="420">Work out values and check the visitor's input.</text>
+  <rect class="pill p-kb" x="764" y="429.5" width="50.5" height="16" rx="8"/><text class="k kb" x="771" y="441" textLength="36.5">FILES</text><text class="tn" x="822.5" y="441">logic/name.ts</text>
   <rect class="card" x="748" y="538" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="764" y="560">Mock API</text>
   <text class="ds" x="764" y="580">Answers like a server, inside the browser.</text>

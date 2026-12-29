@@ -22,7 +22,7 @@ First built as the final project of Meta's Front-End Developer course. Also buil
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, ask the Rules and send data to the Mock API. The Rules get data from the Mock API. There is no networking.">
+      <img src="docs/architecture-light.png" width="100%" alt="Layered architecture diagram: the Router opens the Pages and shows the Components around them, and both give it the next address. Pages are made of Components, take their look from Styling and show Assets. Components take their look from Styling, keep values in Local state, show Assets, ask the Rules and send data to the Mock API. The Rules get data from the Mock API. There is no networking.">
     </picture>
   </a>
   <br>
@@ -58,7 +58,7 @@ The main layers are **Navigation** (which page is shown), **Presentation** (what
 2. The visitor picks a date. A **Component** asks the **Rules** for the times of that day.
 3. The **Rules** get them from the **Mock API** and leave out those already past.
 4. The visitor fills in the form. The **Component** keeps the values in **Local state**.
-5. The visitor sends the form. The **Component** checks it, then gives it to the **Mock API**.
+5. The visitor sends the form. The **Rules** check it, then the **Component** gives it to the **Mock API**.
 6. The **Component** gives the **Router** the address of the confirmation page, which opens.
 
 </details>
