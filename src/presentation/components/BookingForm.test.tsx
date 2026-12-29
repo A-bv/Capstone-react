@@ -321,4 +321,47 @@ describe('BookingForm Component', () => {
 
         expect(screen.getByLabelText(/choose time/i)).toHaveValue('20:00');
     });
+
+    test('does not book a time that has passed since the date was picked', () => {
+        // A slot can pass while the form sits open; submit must re-check it, not
+        // just that a time is chosen. Only Date is faked, so Testing Library's
+        // own timers keep working.
+        vi.useFakeTimers({ toFake: ['Date'] });
+        try {
+            const submitForm = vi.fn(() => true);
+            const dispatch = vi.fn();
+
+            // Early on a day whose mock offers several evening slots, all open.
+            vi.setSystemTime(new Date(2099, 11, 20, 0, 1, 0));
+            const iso = '2099-12-20';
+            const openSlots = availableTimesFor(iso);
+            expect(openSlots).toContain('18:00');
+
+            const { container } = render(
+                <BookingForm
+                    availableTimes={openSlots}
+                    dispatch={dispatch}
+                    submitForm={submitForm}
+                />,
+            );
+
+            fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'John' } });
+            fireEvent.change(screen.getByLabelText(/email/i), {
+                target: { value: 'john@example.com' },
+            });
+            fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: iso } });
+            fireEvent.change(screen.getByLabelText(/choose time/i), { target: { value: '18:00' } });
+
+            // The clock moves past 18:00 before the form is sent.
+            vi.setSystemTime(new Date(2099, 11, 20, 18, 30, 0));
+            fireEvent.submit(container.querySelector('.booking-form')!);
+
+            // The passed slot is not booked; the guest is told and moved off it.
+            expect(submitForm).not.toHaveBeenCalled();
+            expect(screen.getByText(/has passed/i)).toBeInTheDocument();
+            expect(screen.getByLabelText(/choose time/i)).not.toHaveValue('18:00');
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });

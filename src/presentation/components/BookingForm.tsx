@@ -313,6 +313,31 @@ const BookingForm = ({ availableTimes = [], dispatch, submitForm }: BookingFormP
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!validateForm()) return;
+
+        // A slot can pass while the form sits open, but only for today — future
+        // dates always offer the same slots. availableTimes was computed when the
+        // date was picked and isn't refreshed on its own, and the check above
+        // only confirms a time is chosen. For today, re-read the slots still open
+        // and, if the chosen one has gone, refresh the list, move the choice and
+        // stop — so a time that has passed can't be booked.
+        if (formData.date === todayISO()) {
+            const currentTimes = availableTimesFor(formData.date);
+            if (!currentTimes.includes(selectedTime)) {
+                dispatch({ type: 'UPDATE_TIMES', times: currentTimes });
+                setFormData(
+                    (prev) => ({ ...prev, time: currentTimes[0] ?? '' }) as BookingFormState,
+                );
+                setTouched((prev) => ({ ...prev, time: true }));
+                setErrors((prev) => ({
+                    ...prev,
+                    time: currentTimes.length
+                        ? 'That time has passed. Please choose another.'
+                        : 'No times are left for that date. Please choose another date.',
+                }));
+                return;
+            }
+        }
+
         // Trim name and email so what is saved matches what was validated.
         const saved = submitForm({
             ...formData,
