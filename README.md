@@ -1,6 +1,6 @@
 # Little Lemon (Web)
 
-**Browse the menu and book a table at Little Lemon.**
+**See the daily specials and book a table at Little Lemon.**
 
 [![CI](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml/badge.svg)](https://github.com/A-bv/Capstone-react/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
