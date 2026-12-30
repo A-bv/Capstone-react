@@ -29,8 +29,6 @@ First built as the final project of Meta's Front-End Developer course. Also buil
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-The main layers are **Navigation** (which page is shown), **Presentation** (what the visitor sees), **Logic** (the rules behind the pages) and **Data** (made up in the browser). In **Navigation**, the **Router** opens a page from its address, so a link can open one directly, e.g. the booking page.
-
 <details>
 <summary><b>Built with</b></summary>
 
