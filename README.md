@@ -16,6 +16,8 @@ First built as the final project of Meta's Front-End Developer course. Also buil
 - **Book a table:** pick a date and choose from the times still open.
 - **Meet the restaurant:** read its daily specials, its reviews and its story.
 
+This is a demo: the restaurant is fictional, and bookings are neither sent nor saved.
+
 ## Architecture
 
 <p align="center">
@@ -67,11 +69,6 @@ First built as the final project of Meta's Front-End Developer course. Also buil
 - **Accessibility tests (axe):** every page, and the contrast of the colors.
 - **Browser tests (Playwright):** a booking, and the menu on a phone. They run on a computer, not in CI.
 - **CI:** GitHub Actions runs the other tests and the code checks on every push to main.
-
-## What's real and what isn't
-
-- **Booking:** simulated, since the site has no server. The Mock API, a stand-in inside the browser, works out the times from the date and accepts every booking, but saves nothing.
-- **Restaurant:** fictional. Its dishes, reviews and contact details are made up.
 
 ## Accessibility
 
