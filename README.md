@@ -87,9 +87,9 @@ This is a demo: the restaurant is fictional, and bookings are neither sent nor s
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, with no known problem left.
+Reviewed against every [WCAG 2.1 AA](https://www.w3.org/WAI/WCAG21/quickref/) criterion on December 27, 2026.
 
-**To reach 3/3:** listen to the site with a screen reader.
+To be completed: VoiceOver.
 
 ## Build & run
 
