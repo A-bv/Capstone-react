@@ -34,10 +34,25 @@ This is a demo: the restaurant is fictional, and bookings are neither sent nor s
 <details>
 <summary><b>Built with</b></summary>
 
-| Part | Name | Used for | From |
-| --- | --- | --- | --- |
-| Router | [react-router-dom](https://www.npmjs.com/package/react-router-dom) | opening a page from its address | Remix |
-| React | [react-dom](https://www.npmjs.com/package/react-dom) | drawing the site in the browser | Meta |
+**Library:** imported code the app calls.
+
+<table>
+  <tr><th>From</th><th>Kind</th><th>Part</th><th>Name</th><th>Used for</th></tr>
+  <tr>
+    <th>Remix</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>Router</td>
+    <td><a href="https://www.npmjs.com/package/react-router-dom">react-router-dom</a></td>
+    <td>Opens a page from its address.</td>
+  </tr>
+  <tr>
+    <th>Meta</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>React</td>
+    <td><a href="https://www.npmjs.com/package/react-dom">react-dom</a></td>
+    <td>Draws the site in the browser.</td>
+  </tr>
+</table>
 
 </details>
 
